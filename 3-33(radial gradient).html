@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            방사형 그라데이션 지정
+        </title>
+        <style>
+            div { width: 500px; height: 400px; text-align: center; float: left; margin: 20px; font-weight: bold; color: whitesmoke;}
+            div.r-grad1 { background: radial-gradient(red, yellow, green);}
+            div.r-grad2 { background: radial-gradient(red 10%, yellow 30%, green 80%);}
+            div.r-grad3 { background: radial-gradient(circle, red, black yellow, green);}
+            div.r-grad4 { background: radial-gradient(circle, rgb(210, 171, 171) 50%, yellow 80%, green 90%);}
+            
+            div.r-grad5 { background: radial-gradient(closest-side at 40% 45%, red, yellow, green);}
+            div.r-grad6 { background: radial-gradient(farthest-side at 40% 45%, red,yellow, green);}
+            div.r-grad7 { background: radial-gradient(closest-corner at 20% 25%, red, yellow, green);}
+            div.r-grad8 { background: radial-gradient(farthest-corner at 60% 75%, red, yellow, green);}
+
+            div.r-grad10 {background: repeating-radial-gradient(red, yellow 15%, gray, green 25%);}
+            div.r-grad11 {background: repeating-radial-gradient(circle closest-side at 30px 100px, red 20%, yellow,gray, green 90%, yellow 110%, red 130%);}
+        </style>
+    </head>
+    <body>
+        <div class="r-grad1">방사형 그라데이션<br>(ellipse, 균일)</div>
+        <div class="r-grad2">방사형 그라데이션 2<br>(ellipse, 불균일)</div>
+        <div class="r-grad3">방사형 그라데이션 3<br>(circle, 균일)</div>
+        <div class="r-grad4">방사형 그라데이션 4<br>(circle, 불균일)</div>
+
+        <div class="r-grad5">방사형 그라데이션 5<br>(closest-side)</div>
+        <div class="r-grad6">방사형 그라데이션 6<br>(farthest-side)</div>
+        <div class="r-grad7">방사형 그라데이션 7<br>(closest-corner)</div>
+        <div class="r-grad8">방사형 그라데이션 8<br>(farthest-corner)</div>
+
+        <div class="r-grad10">방사형 그라데이션 10 <br>반복1</div>
+        <div class="r-grad11">방사형 그라데이션 11 <br>반복2</div>
+    </body>
+</html>

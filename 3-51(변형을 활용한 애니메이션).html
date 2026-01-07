@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            변형을 활용한 애니메이션
+        </title>
+        <style>
+            div {
+                font-size: 20pt; font-weight: bold;
+                }
+            @keyframes myAnimation1 {
+                0% { left: 0px; background-color: orange;}
+                50% { top: 100px; left: 100px; background: lime;
+                    transform: rotate(180deg);}
+                100% { left: 200px; background: orange;
+                    transform: rotate(360deg);}
+                }
+            #animation1 {
+                width: 400px; height: 400px;
+                position: relative; top: 50px; left: 0px;
+                background:orange; 
+                animation: myAnimation1 3s steps(1000, end) 0.5s infinite alternate;
+                }
+            @keyframes myAnimation2 {
+                0% { left: 200px; background: cyan;}
+                50% { top: 100px; left: 100px; background: orange;
+                    transform: rotate(180deg);}
+                100% { left: 0px; background: cyan;
+                    transform: rotate(360deg);}
+                }
+            #animation2 {
+                width: 400px; height: 400px;
+                position: relative; top: 100px; left: 300px;
+                background: orange;
+                animation: myAnimation2 3s ease-in-out 0.5s infinite alternate;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="animation1">할머니는 나귀타고 장에 가시고 아버지는 주막거리 막걸리집에</div>
+        <div id="animation2">할아버지 배추밭에 똥장군 지고 어머니느 부엌에서 보리밥 쌂네.</div>
+    </body>
+</html>

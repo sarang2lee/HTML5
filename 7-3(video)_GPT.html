@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            비디오 플레이어
+        </title>
+        <script>
+            let currentFile = "";       // 현재 재생중인 파일 경로(문자열)을 저장한다. 
+            let myVideo, canvas, VideoURL, duration; // VideoURL은 입력 칸( <input id="VideoFile"> )을 담을 변수
+            // duration은 총 재생시간을 저장할 변수
+            let btn;
+            function init() {
+                canvas = document.getElementById('myCanvas');
+                myVideo = document.getElementById('myVideo');
+                btn = document.getElementById('play');
+                VideoURL = document.getElementById('VideoFile');
+
+                volumeState();  // 현재 볼륨 값을 화면에 표시하기 위해 호출하는 함수
+                myVideo.addEventListener("timeupdate", progressBar, false); // 비디오 재생위치가 바뀔 때마다("timeupdate") progressBar 함수를 실행합니다. 
+                myVideo.onended = function () {btn.innerHTML = "재생하기" } // 재생이 끝나면 버튼 글씨를 "재생하기"로 되돌립니다.
+
+                myVideo.addEventListener("loadedmetadata", function () {    // 파일을 바꿔도 loadedmetadata가 다시 발생하므로 총 재생시간이 갱신됩니다. 
+                    duration = Math.round(myVideo.duration);    
+                    });
+                if (myVideo.readyState >= 1) {
+                    duration = Math.round(myVideo.duration);
+                }
+
+
+            }
+            function playVideo () {             // 재생 버튼 클릭시 실행되는 함수입니다. 
+                // duration = Math.round(myVideo.duration);
+                if (VideoURL.value != currentFile) {    // 입력창의 값이 현재 파일과 다르면 src를 바꾸겠다는 뜻입니다.
+                    myVideo.src = VideoURL.value;
+                    currentFile = VideoURL.value;
+                }
+                if (myVideo.paused) { myVideo.play(); btn.innerHTML = "일시정지" } // 현재 멈춰있으면 재생하고, 버튼 글씨를 "일시정지"로 변경
+                else { myVideo.pause(); btn.innerHTML = "재생하기"} // 현재 재생중이면 멈추고, 버튼 글씨를 "재생하기"로 변경
+            }
+            function rewindVideo() { myVideo.currentTime -= 3.0; }
+            function restartVideo() {myVideo.currentTime = 0; }
+            function PlayEnd() { btn.innerHTML = "재생하기"}
+            function volumeUp() { myVideo.volume += 0.1; volumeState(); }
+            function volumeDown() { myVideo.volume -= 0.1; volumeState(); }
+            function mute () {
+                if (myVideo.muted) myVideo.muted = false;
+                else myVideo.muted = true;
+            }
+            function volumeState () {
+                document.getElementById('volume').innerHTML = Math.floor(myVideo.volume * 10);
+            }
+            function speedDown() { myVideo.playbackRate = 0.5; }
+            function defaultSpeed () { myVideo.playbackRate = 1; }
+            function speedUp() { myVideo.playbackRate = 2; }
+            function progressBar () {       // timeupdate 때마다 호출됩니다. 
+                    if (!duration) return;   // duration 준비 안 되면 중단
+                    // duration이 아직 준비 안 되었으면 그리지 않고 종료합니다. duration이 0/NaN/undefined면 막아주는 안전장치입니다.
+
+                    let elapsedTime = Math.round(myVideo.currentTime); // 현재 재생 시간을 초 단위 정수로 저장합니다.
+                    let ctx = canvas.getContext("2d");
+
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    // 진행 바
+                    ctx.fillStyle = "coral";
+                    let progress = (elapsedTime / duration) * canvas.width;
+                    ctx.fillRect(0, 0, progress, canvas.height);  // 왼쪽(0,0)부터 progress 길이만큼 사각형을 채워서 “진행바”를 그립니다.
+
+                    // 텍스트
+                    ctx.fillStyle = "black";
+                    ctx.font = "18px sans-serif";
+                    ctx.fillText(elapsedTime + " / " + duration, 20, 18);
+            }
+        </script>
+    </head>
+    <body onload="init();">  <!-- 페이지 로딩이 끝난 직후 init() 함수를 자동 실행하겠다는 뜻 "처음 화면이 뜰 때 볼륨 상태를 표시해랴" -->
+        <p>파일 입력: <input type="text" id="VideoFile" size="40" placeholder="재생할 비디오 파일명 입력(video.mp4)"/> </p>
+        <p>재생 조절 :
+            <button id="play" onclick="playVideo();"> 재생하기 </button>
+            <button onclick="rewindVideo();"> 3 초 뒤감기 </button>
+            <button onclick="restartVideo();"> 처음 부터 </button>  </p>
+        <p>음량 조절:
+            <button onclick="volumeUp();"> 볼륨 + </button>
+            <button onclick="volumeDown();"> 볼륨 - </button>
+            <button onclick="mute();"> 음소거 </button>
+            &nbsp;&nbsp;<span id="volume"></span>  </p>
+        <p>재생속도 조절:
+            <button onclick="speedDown();"> 느리게 (0.5 배속) </button>
+            <button onclick="defaultSpeed()"> 기본 속도 </button>
+            <button onclick="speedUp();"> 빠르게(2 배속) </button>  </p>
+        
+        <canvas id="myCanvas" width="400" height="25" style="border: 1px inset #aaa"> 캔버스를 지원하지 않음</canvas><br><br>
+        <video id="myVideo" src="video/video03.mp4" width="400">웹 브라우저는 비디오 요소를 지원하지 않음</video>
+
+        <p>미디어 주요 이벤트</p>
+        <ul style="font-size: small; color: brown;">
+            <p>이벤트에 따른 적절한 처리를 하려면, 자바스크립트를 이용하여 원하는 이벤트에 대응하는 처리 내용인 이벤트 리스너를 작성(player.addEventListener) 해야 한다. 그러면 해당 이벤트가 발생할 때마다 자동으로 해당 이벤트 리스너가 수행되어 원하는 처리가 이루어진다.</p>
+            <li><p><b>abort: </b>미디어 파일의 로딩이 중지되었을 때 발생</p></li>
+            <li><p><b>canplay: </b>웹 브라우저가 미디어 파일의 플레이를 시작할 수 있을 때 발생</p></li>
+            <li><p><b>durationchange: </b>duration 속성이 변했을 때 발생</p></li>
+            <li><p><b>ended: </b>재생이 종료되었을 때 발생</p></li>
+            <li><p><b>error: </b>미디어 파일을 로드/재생할 때 오류가 있으면 발생</p></li>
+            <li><p><b>loadstart: </b>미디어 파일의 로드가 시작되었을 때 발생</p></li>
+            <li><p><b>pause: </b>미디어 파일이 일시정지되었을 때 발생</p></li>
+            <li><p><b>play: </b>미디어 파일의 재생이 시작되었을 때 발생</p></li>
+            <li><p><b>playing: </b>미디어 파일이 일시정지 또는 버퍼링을 위해 멈추었다가 재생을 시작할 때 발생</p></li>
+            <li><p><b>progress: </b>미디어 파일을 다운로드하고 있을 때 지속적으로 발생</p></li>
+            <li><p><b>ratechange: </b>재생속도<small style="color: blue;"> (defaultPlaybackRate 속성, playbackRate 속성)</small>가 변경되었을 때 발생</p></li>
+            <li><p><b>seeked: </b>사용자가 미디어 파일의 새로운 위치로 이동하거나 건너뜀을 마쳤을 때 발생</p></li>
+            <li><p><b>seeking: </b>사용자가 미디어 파일의 새로운 위치로 이동/건너뜀을 시작할 때 발생</p></li>
+            <li><p><b>timeupdate: </b>현재 재생 위치가 바뀌었을 때 발생 <small style="color: blue;"> (재생 중에는 지속적으로 발생)</small>.</p></li>
+            <li><p><b>volumechange: </b>volume 또는 muted 속성이 변경되었을 때 발생</p></li>
+            <li><p><b>waiting</b>다음 프레임 데이터를 버퍼링하기 위해 미디어어 멈추었을 때 발생</p></li>
+        </ul>
+
+    </body>
+</html>

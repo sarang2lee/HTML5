@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>리스트 관련 속성의 사용</title>
+        <style>
+            .alpha {list-style-type: upper-alpha}
+            .marker {list-style-image: url(image/personalVIP.svg);}
+            .outside {list-style-position: outside;}
+            .inside {list-style-position: inside;}
+            /* 임의의 기호를 마커로 지정하는 경우 */
+            ul {list-style: none; padding: 0; margin: 0;}
+            ul li {padding-left: 16px;}
+            ul li::before {content: "※"; padding-right: 8px; color: blue;}
+        </style>
+    </head>
+
+    <body>
+        <div style="background-color: rgb(118, 155, 157);">
+            <ol class="lower-alpha">
+                <li style="outside">list 속성을 사용하면 리스트 항목 마커의 종류와 위치를 지정하거나 이미지를 항목 마커로 지정할 수 있다.</li>
+                <li style="inside">list-style-type: 항목 마커의 종류 지정. 순서 없는 리스트와 순서 있는 리스트에 따라 사용 가능한 값이 달라짐</li>
+                <ol class="marker">
+                    <li class="outside">(ul 요소) 값: none | disc(기본값) | circle | square </li>
+                    <li class="inside">(ol 요소) 값: decimal | lower-alpha | upper-alpha | lower-roman | upper-roman 등 </li>
+                </ol>
+                <li>list-style-image: 이미지를 항목 마커로 지정</li>
+                <ul>
+                    <li class="outside">값: none(기본값) | url(이미지 파일)</li>
+                    <li class="inside">값: none(기본값) | url(이미지 파일)</li>
+                </ul>
+                <li>list-style-position : 항목 마커의 위치 지정</li>
+                <ol>
+                    <li class="outside">값: inside | outside(기본값)</li>
+                    <li class="inside">값: inside | outside(기본값)</li>
+                </ol>
+                <li>list-style: 목록 관련 속성의 일괄 지정(생략하면 기본값 사용)</li>
+                <ul>
+                    <li>list-style: square inside url(flower.gif)</li>
+                </ul>
+            </ol>
+        </div>
+    </body>
+</html>

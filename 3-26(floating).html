@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            float와 clear 속성의 사용
+        </title>
+        <style>
+            div { width: 100px; height: 40px; background-color: orange; margin: 5px; padding: 10px;}
+            .floatR {float: right;}
+            .floatL {float: left;}
+            .clearR {clear: right;}
+            .clearL {clear: left;}
+            .clearB {float: both;}
+        </style>
+    </head>
+    <body>
+        <ul>
+        <li><p>플로팅은 요소 박스의 일반적인 흐름에서 분리되어 부모 요소 영역의 현재 행에서 왼쪽이나 오른쪽으로 이동시켜 새롭게 배치하는 것으로, 웹 페이지의 레이아웃을 지정할 때 많이 사용된다.</p></li>
+        <li><p>float 속성은 요소가 어떻게 플로팅되는지 지정한다. 즉, 콘텐츠의 일반적인 흐름을 벗어나서 부모 요소 영역을 기준으로 해당 요소를 벗어나 새롭게 배치하도록 지정할 때 사용한다.</p></li>
+        <ol>
+            <li><b>float: </b>none | left | right</li>
+            <li>none: (기본값) 플로팅되지 않음</li>
+            <li>left: 요소를 왼쪽으로 배치</li>
+            <li>right: 요소를 오른쪽으로 배치</li>
+        </ol>
+        <li><p>clear 속성은 float 속성에 의해서 영향을 받는 요소의 흐름을 해제하여 바로 아래쪽에 요소를 배치하기 위한 속성이다.</p></li>
+                <ol>>
+            <li><b>clear: </b>none | left | right | both ;</li>
+            <li>none: (기본값) float 속성을 해제하지 않음</li>
+            <li>left: 왼쪽으로 지정된 프로팅('float:left')을 해제</li>
+            <li>right: 오른쪽으로 지정된 프로팅('float:right')을 해제</li>
+            <li>both: 플로팅 방향에 상관없이 플로팅을 해제</li>
+        </ol>
+        </ul>
+        <hr>
+        <h3>정상적인 배치</h3>
+        <div>박스 1</div>
+        <div>박스 2</div>
+        <p>float 속성은 요소가 어떻게 플로팅되는지를 지정한다.</p>
+        <p>clear 속성은 float 속성에 의해 지정된 속성을 해제한다.</p>
+        <hr>
+
+        <h3>float: right 로 지정한 경우: 먼저 지정된 순으로 화면의 오른쪽에 배치된다.</h3>
+        <div class="floatR">박스 1</div>
+        <div class="floatR">박스 2</div>
+        <div class="floatR">박스 3</div>
+        <p>float 속성은 요소가 어떻게 플로팅되는지를 지정한다.</p>
+        <p>clear 속성은 float 속성에 의해 지정된 속성을 해제한다.</p>
+        <hr class="clearR">
+
+        <h3>float: left 로 지정한 경우: 먼저 지정된 순으로 화면의 왼쪽에 배치된다.</h3>
+        <div class="floatL">박스 1</div>
+        <div class="floatL">박스 2</div>
+        <div class="floatL">박스 3</div>
+        <p>float 속성은 요소가 어떻게 플로팅되는지를 지정한다.</p>
+        <p>clear 속성은 float 속성에 의해 지정된 속성을 해제한다.</p>
+        <hr class="clearL">
+    </body>
+</html>

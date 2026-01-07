@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            2.8.7 날짜 및 시간 선택
+            2.8.8 폼 내의 값을 출력하는 output 요소
+            2.8.9 폼 요소와 캡션을 묶어 주는 label 요소
+            2.8.10 폼 요소를 그룹핑하는 fileset 요소
+        </title>
+    </head>
+    <body>
+        <div style="background-color: antiquewhite;">
+            <ol type="i">
+                <li>HTML5에서는 다양한 형태의 날짜와 시간을 입력할 수 있도록 input 요소의 type 속성값으로 date, month, week, time, datetime-local을 제공한다. 날짜와 시간을 입력할 때 number나 range 타입에서처럼 min, max, step, value 속성을 사용할 수 있다.</li>
+                <li>output 요소는 폼 내의 다양한 값을 출력할 수 있도록 지정하는 요소로, 특정 input 요소에 입력된 값이 변하게 되면 그것을 곧바로 반영하여 화면으로 출력할 때 사용한다. </li>
+                <li>output 요소에 값을 출력하기 위해서는 input 요소의 값이 변하게 되면 발생하는 form 요소의 input 이벤트를 활용하여 출력할 값의 연산식을 지정한다. <br>연산식은 자바스크립트 문법과 동일하게 지정하면 된다.</li>
+                <li><em>output 요소는 요소 이름과 출력 계산을 위한 연산식에서 사용되는 요소들을 지정하기 위해서 name과 for 속성을 사용</em>한다.</li>
+                <br>
+                <li>label 요소는 input 요소에 대한 레이블을 정의하는 것으로, 특별한 시각적 효과는 없고 <strong>단지 마우스 사용자의 사용성을 향상</strong>하기 위한 것이다.<br> 특정 input 요소가 포커스를 받기 위해서는 마우스로 해당 input 요소를 클릭해야 하지만, label 요소를 사용한 경우에는 label 요소 내에 있는 폼 요소의 캡션과 폼 요소를 한 단위로 묶기 때문에 <mark>텍스트를 클릭해도 원하는 input 요소를 선택</mark>할 수 있다.</li>
+                <li>이렇게 label을 사용하게 되면 입력칸이나 버튼을 클릭하지 않고 해당 레이블을 선택하는 것으로 입력 또는 선택이 가능해진다.</li>
+                <li>span 요소는 인라인 요소로서, <span style="background-color: aqua"> 특정 부분에 스타일이나 스크립트를 적용</span>하기 위한 의미 없는 컨테이너이다. span = “텍스트 일부를 집어서 처리하기 위한 태그”이다.</li>
+                
+            </ol>
+        </div>
+        <hr>
+        <div style="background-color: rgb(248, 191, 116);">
+        <form>
+            <p>년, 월, 일(date): 
+                <input type="date" min="2025--3-01" max="2">
+            <p>년, 주차(week): <input type="week"> </p>
+            <p>시간(time): <input type="time" step="10" value="16:00:00"> </p>
+            <p>년/월/일, 시간(datetime-local): <input type="datetime-local" value="2025-03-01T116:00:--"></p>
+                <input type="submit">
+        </form>
+        </div>
+        <hr>
+        <div style="background-color: rgb(205, 203, 201);">
+            <form oninput="out.value=(parseInt(a.value)*parseInt(b.value))">
+                <input type="range" id="a" min="1"  max="50" value="20">
+                *
+                <input type="number" id="b" min="1" mafx="100" value="20">
+                =
+                <output name="out" for="a b"></output>
+            </form>
+        </div>
+        <div style="background-color: blanchedalmond;">
+            <form>
+                <p><label>아이디: <input type="text" value="knou"> </label></p>
+                <p><label>비밀번호: <input type="password"> </label></p>
+                <fieldset>
+                    <legend>성별</legend>
+                    <label for="male">남자</label>
+                    <input type="radio" id="male" name="gender" value="male"><br>
+                    <label for="female">여자</label>
+                    <input type="radio" id="female" name="gender" value="female" checked> <br>
+                </fieldset><br>
+                <p><input type="submit" value="등록하기">&nbsp;&nbsp; <input type="reset" value="취소하기">
+                </p>
+            </form>
+        </div>
+    </body>
+</html>

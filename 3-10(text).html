@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>3-10(텍스트에서의 간격 조정)</title>
+        <style type = "spacing">
+            p em { background-color: yellow; color: blue; font-weight: bold; }
+            .style1 {letter-spacing: normal; word-spacing: normal; line-height: normal; }
+            .style2 {letter-spacing: 0.5em; word-spacing: 15pt; line-height: 30pt; }
+            .style3 {letter-spacing: -0.1em; word-spacing: -3pt; line-height: 200%; }
+        </style>
+        <style type = "text/css">
+            .text1 {text-align: left; }
+            .text2 {text-align: center; }
+            .text3 {text-align: right; }
+            .text4 {text-align: justify; }
+            div {text-align: justify; text-align-last: center; }  
+        </style>          
+
+    </head>
+    <body>
+        <div style="background-color: blanchedalmond; text-align: left;">
+            <p class="style1">letter-spacing 속성은 <em>normal</em>로 지정하고, word-spacing 속성은 <em>normal</em>로 지정한 경우이다. <br>line-height 속성은 <em>normal</em>로 지정한 경우이다.</p><hr>
+            <p class="style2">letter-spacing 속성은 <em>0.5em</em>로 지정하고, word-spacing 속성은 <em>15pt</em>로 지정한 경우이다. <br>line-height 속성은 <em>30pt</em>로 지정한 경우이다.</p><hr>
+            <p class="style3">letter-spacing 속성은 <em>-0.1em</em>로 지정하고, word-spacing 속성은 <em>-3pt</em>로 지정한 경우이다. <br>line-height 속성은 <em>200%</em>로 지정한 경우이다.</p><hr>
+        </div>
+            <p class = "text1">text-align: left - 텍스트의 수평 정렬</p>
+            <p class = "text2">text-align: center - 텍스트의 수평 정렬</p>
+            <p class = "text3">text-align: right - 텍스트의 수평 정렬</p>
+            <p class = "text4">text-align: justify- 텍스트의 수평 정렬</p>
+            <hr>
+            <div>
+            text-align-last 속성은 텍스트의 마지막 줄의 정렬 방식을 지정하는 것으로, text-align 속성이 justify로 지정된 경우에만 동작한다.
+        </div>
+    </body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>2-38(특정 형식의 텍스트 입력)</title>
+    </head>
+    <body>
+        <div style="background-color: rgb(220, 227, 241);">
+            <h4>주요 내용</h4>
+            <ul>
+                <li>input 요소를 사용하면 비밀번호(type="password"), 검색어(type="search"), 전화번호(type="tel"), URL(type="url"), 이메일주소(type="email)와 같이 특정 형식의 데이터를 입력받을 수 있다.</li>
+                <li>URL과 이메일 주소 입력의 경우에는 자동으로 유효성 검사를 수행하므로 입력 데이터가 형식에 맞지 않은 상태에서 제출 버튼을 누르면 경고 메시지가 표시되고 값은 전송되지 않는다.</li>
+                <li>autofocus 속성값을 가진 맨 마지막 요소에는 마우스 커서가 깜박거리며 입력을 기다린다.</li>
+                <li>title 속성은 모든 요소에서 사용할 수 있는 전역 속성으로, 해당 요소에 대한 추가적인 정보를 제공할 때 사용된다. <br><b>하지만 이 title 값은 화면에 표시되지 않는다.</b></li>
+                <li>multiple 속성이 지정되면 복수 개의 값을 입력할 수 있는데, 이때 각 값은 콤마로 구분하여 입력한다.</li>
+                <li>form 요소의 밖에서 사용된 input 요소는 해당 요소가 어떤 form에 속하는지를 지정해야 하고, 이를 위해서 <b>form 요소의 id 속성과 input 요소의 form속성을 사용해서 연결</b>을 지정한다.</li>
+            </ul>
+        </div>
+        <hr>
+        <div style="background-color: cornsilk;">
+            <form id="frm_id">
+                이름: <input type="text" autofocus><br>
+                비밀번호: <input type="password"><br>
+                검색어: <input type="search" value="HTML"><br>
+                전화번호: <input type="tel" required title="입력형식: 0??-????-??"><br>
+                URL: <input type="url" placeholder="https://www.knou.ac.kr"> <br>
+                이메일 주소: <input type="email" multiple> <br>
+            </form>
+            <input type="submit" form="frm_id">
+        </div>
+    </body>
+</html>

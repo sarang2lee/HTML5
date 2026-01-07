@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            id 속성(getElementByID)을 이용한 DOM 객체 접근
+        </title>
+        <style>
+            div {width: 400px; background: lightgreen;}
+        </style>
+    </head>
+    <body>
+        <script>
+            function print () {
+                let msg = prompt("출력하고 싶은 내용을 입력하세요.", "<b>Hi, Everyone!</b>");
+                let myDiv = document.getElementById("main");
+                myDiv.innerHTML = msg;
+            }
+        </script>
+        <div id="main">안녕하세요?</div><br>
+        <input type="button" value="클릭해 보세요!" onclick="print()">
+        <ul style="font-size: small;">
+            <li><p>HTML은 각 요소를 구분하기 위하여 id 속성을 사용한다. HTML 요소가 id 속성을 사용하는 경우 이를 이용해서 해당 DOM 객체에 접근할 수 있으며, id 속성값을 매개변수로 사용하는 document 객체의 getElementById() 메서드를 호출하면 된다.</p></li>
+            <li><p>HTML 문서에서 id 속성의 값은 요소의 정체성을 표현하므로 중복되지 않고 오직 하나의 요소에서만 사용해야 한다. 따라서 id 속성을 사용하면 원하는 요소에 해당하는 DOM 객체만 가장 정확하게 찾을 수 있다. 객체를 찾은 후에 시작태그와 종료태그 사이에 있는 요소 내용에 접근하려면 innerHTML 속성을 사용한다.</p></li>
+            <li><p><b>id 속성은 여러 개 쓸 수 있지만, 같은 id 값은 한 번만 쓸 수 있다</b></p></li>
+        </ul>
+    </body>
+</html>

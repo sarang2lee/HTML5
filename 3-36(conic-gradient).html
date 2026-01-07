@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            원뿔형 그라데이션 지정
+        </title>
+        <style>
+            div { width: 500px; height: 500px; text-align: center; float: left; margin: 20px; font-weight: bold;color: cornsilk; border-radius: 50%;}
+            div.circle{ border-radius: 50%;}
+            div.c-grad1 { background: conic-gradient(red,yellow, green);}
+            div.c-grad2 { background: conic-gradient(from 90deg, red, yellow, green);}
+            div.c-grad3 { background: conic-gradient(at 40% 45%, red, yellow, green, skyblue);}
+            div.c-grad4 { background: conic-gradient(from 180deg at 40% 45%, red, yellow, skyblue, green);}
+            div.c-grad5 { background: conic-gradient(red 90deg, yellow 180deg, green 270deg);}
+            div.c-grad6 { background: conic-gradient(from 90deg, red 45deg, yellow 90deg, green 135deg);}
+            div.c-grad7 { background: conic-gradient(at 40% 45%, red 25%, yellow 50%, green 75%);}
+            div.c-grad8 { background: conic-gradient(from 180deg at 40% 45%, red 30%, yellow 60%, green 75%)}
+
+            div.rc-grad1 { background: repeating-conic-gradient(red, yellow 30deg, green 60deg);}
+            div.rc-grad2 { background: repeating-conic-gradient(red 0deg, red 0deg, yellow 60deg, green 180deg);}
+        </style>
+    </head>
+    <body>
+        <div class="c-grad1">원뿔형 그라데이션 1<br>0도 50% 50%</div>
+        <div class="c-grad2">원뿔형 그라데이션 2<br>90도 50% 50%</div>
+        <div class="c-grad3">원뿔형 그라데이션 3<br>0도 40% 45%</div>
+        <div class="c-grad4">원뿔형 그라데이션 4<br>180도 40% 45%</div>
+        <div class="c-grad5">원뿔형 그라데이션 5 박스를 원 형태로 표현<br>불균일(90, 180, 270도)</div>
+        <div class="c-grad6">원뿔형 그라데이션 6 박스를 원 형태로 표현<br>불균일(45, 90, 135도)</div>
+        <div class="c-grad7">원뿔형 그라데이션 7 박스를 원 형태로 표현<br>불균일(25, 50, 75%)</div>
+        <div class="c-grad8">원뿔형 그라데이션 8 박스를 원 형태로 표현<br>불균일(30, 60, 75%)</div>
+
+        <div class="rc-grad1">원뿔형 그라데이션의 반복 1</div>
+        <div class="rc-grad2">원뿔형 그라데이션의 반복 2</div>
+    </body>
+</html>

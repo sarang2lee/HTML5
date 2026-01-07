@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>
+        prompt() function
+    </title>
+</head>
+<body>
+<script>
+    let imgurl = prompt("이미지 파일을 입력하세요.", "image/1.png");
+    let count = parseInt(prompt("몇 개의 그림을 표시할까요?", "10"));
+
+    document.write(
+        "이미지 파일 " + imgurl + "를 " + count + "개 표시합니다. <hr>");
+
+    for (let i = 0; i < count; i++) {
+        if (i % 10 == 0 && i != 0) {
+            document.write("<br>");}
+        document.write("<img width = '30' src = '" + imgurl + "'>");
+    }
+
+    </script>
+</body>
+</html>

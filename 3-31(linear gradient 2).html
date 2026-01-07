@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            선형 그라데이션 지정(1)
+        </title>
+        <style>
+            div { width: 500px; height: 400px; text-align: center; float: right; margin: 10px;font-weight: bold;}
+            div.l-grad1 { background: linear-gradient(to right, red, yellow, green);}
+            div.l-grad2 { background: linear-gradient(to right, red 30%, orange 60%, yellow 80%, green 90%);}
+            div.l-grad3 { background: repeating-linear-gradient(to right, rgb(48, 21, 199), yellow 7%, green 10%);}
+        </style>
+    </head>
+    <body>
+        <div class="l-grad1">선형 그라데이션 1<br>(여러 색의 균일한 변화)</div>
+        <div class="l-grad2">선형 그라데이션 2<br>(여러 색의 불균일한 변황)</div>
+        <div class="l-grad3">선형 그라데이션 3<br>(선형그라데이션의 반복)</div>
+
+    </body>
+</html>

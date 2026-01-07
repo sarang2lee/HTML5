@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            애니메이션 속성의 사용
+        </title>
+        <style>
+            @keyframes myAnimation {
+                from {background-color: red; left: 0px; top: 0px;}
+                25% {background-color: rgb(101, 180, 202); left: 200px; top: 0px;}
+                50% {background-color: rgb(231, 208, 208); left: 200px; top: 200px;}
+                75% {background-color: rgb(50, 42, 42); left: 0px; top: 200px;}
+                to {background-color: rgb(204, 221, 19); left: 0px; top: 0px;}
+            }
+            div {
+                width: 200px; height: 200px;
+                background-color: red; position: relative;
+                animation-name: myAnimation;
+                animation-duration: 5s;
+                animation-timing-function: linear;
+                animation-delay: 2s;
+                animation-iteration-count: infinite;
+                animation-direction: alternate;
+                animation-fill-mode: forwards;
+                animation-play-state: running;
+            }
+        </style>
+    </head>
+    <body>
+        <div>animation 속성</div>
+        <ul>
+            <li><p>CSS 애니메애선을 사용하려면 먼저 키 프레임(key frame)을 지정해야 한다. 키 프레임은 애니메이션을 구성하는 움직임의 키가 되며, 각 프레임을 연결함으로써 동작이 완성된다. <br>from은 시작 상태, to는 종료 상태를 나타내며, 원하는 개수만큼 선택적으로 사용할 수 있는 중간 상태의 지점들은 0~100%의 백분율로써 지정한다. 0%는 애니메이션의 시작 상태(from)이고, 100%는 종료 상태(to)를 나타낸다.</p></li>
+            <li><p>animation-direction 속성은 애니메이션의 진행 방향을 나타내는 속성이다. normal, reverse, alternate, alternate-reverse가 있으며, alternate는 순방향 진행 후 역방향이며, reverse는 역방향을 먼저 진행한다.</p></li>
+            <li><p>animation-play-state 속성은 애니메이션의 진행 상태, 즉 실행 상태 또는 일시정지 상태를 지정하는 속성이다. 이 속성은 실제로 자바스크립트에서 사이클 중간에 애니메이션을 정지시키거나 다시 실행시키기 위해 주로 사용한다. running 또는 paused를 선택한다.</p></li>
+            <li><p>animation-fill-mode 속성은 애니메애션 실행 이전의 스타일 또는 실행 이후의 스타일의 유지 여부를 지정한다. forwards는 마지막 키 프레임에서 지정한 CSS 스타일을 유지하며, backwards는 시작하기 전 또는 대기시간 동안의 첫 번째 키 프레임에서의 CSS 스타일을 유지한다.</p></li>
+            <li><p>애니메이션 속성을 한꺼번에 지정할 때는 animation 속성을 사용하며, animation-name과 animation-duration은 특정값으로 지정해야만 작동한다.</p></li>
+        </ul>
+    </body>
+</html>

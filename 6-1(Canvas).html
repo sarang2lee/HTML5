@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            캔버스 작업의 기본 형태
+        </title>
+    </head>
+    <body>
+        <!-- (1) 캔버스 영역 지정 -->
+         <canvas id="myCanvas" width="350" height="200"
+                                style="background-color: lightyellow;">
+                이 웹 브라우저는 HTML5의 canvas를 지원하지 않습니다.
+            </canvas>
+        <script>
+            // (2) 캔버스 객체와 컨텍스트 객체 생성
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+
+            // (3) 실제 그림을 그리는 코드를 위치시키는 부분
+            ctx.font="20px 굴림체";
+            ctx.fillStyle="red";
+            ctx.fillText("캔버스 맛보기", canvas.width/2-70, canvas.height/2-5);
+            // 파란색으로 사각형 그리기
+            ctx.strokeStyle="blue";
+            ctx.strokeRect(70, 40, 200, 100);
+        </script>
+        <ol style="font-size: smaller;">
+            <li><p>캔버스는 2차원의 그래픽을 제공하기 위해서 2차원 좌표 시스템을 사용한다. 왼쪽 상단 모서리의 좌표는(0,0)이며, x 좌표값은 오른쪽으로, y 좌표값은 아래쪽으로 증가한다. <br> 단위는 픽셀(pixel)이다. 이는 비트맵 방식이다.</p></li>
+            <li><p>canvas id 속성의 값(width, height)은 그림을 그릴 사각형 영역의 폭과 높이를 지정하는 것으로 , 크기를 지정하지 않을 때는 기본 크기<small>(width="300", height="150")</small>의 캔버스가 생성된다.</p></li>
+            <li><p>캔버스가 생성되면 canvas 요소의 id 속성의 값을 매개변수로 갖는 document 객체의 getElementById() 메서드를 이용하여 캔버스 객체를 얻어 낸다.</p></li>
+            <li><p>캔버스 객체를 얻었으면 캔버스 객체로부터 그림을 그리기 위한 도구, 즉 모든 그래픽 능력을 제공하는 캔버스 컨텍스트 객체를 구해야 한다.</p></li>
+            <ul>
+                <li>캔버스는 단지 컨텍스트를 위한 컨테이너와 같은 역할만을 담당하고 캔버스에 그림을 그리는 실제 기능은 모두 컨텍스트를 통해서 처리된다.</li>
+                <li>이러한 컨텍스트를 얻기 위해서는 캔버스 객체의 getContext("2d") 메서드를 사용하며, <br>이를 통해 반환된 객체의 다양한 속성과 메서드를 사용하여 원하는 2차원 그림을 그린다.<small>예제에서는 캔버스 컨텍스트 객체의 변수명으로 'ctx'를 사용한다.</small></li>
+            </ul>
+            <li><p>캔버스 컨텍스트를 구하면 캔버스에 그림을 그릴 모든 준비가  완료되었다. 다음 문장은 이를 한 문장으로 요약한 것이다.<br><b>let ctx = document.getElementById("myCanvas").getContext("2d");</b></p></li>
+            <li><p>캔버스 작업을 위한 HTML 문서는 크게 두 부분으로 구분할 수 있다. body 요소 내에서 canvas 요소를 통해 영역을 지정하는 부분과 scrtpt 요소 내에서 실제 그림을 그리는 자바스크립트 코드가 위치하는 부분이다. </p></li>
+            <ul>
+                <li>자바스크립트 코드 부분은 캔버스 객체와 컨텍스트 객체를 생성하는 코드가 위치하고. 이어서 생성된 컨텍스트 객체의 메서드와 속성을 사용하여 실제 그림을 그리는 코드들로 이루어진다.</li>
+            </ul>
+            <li><p>한편, 이벤트를 활용하여 캔버스의 실행을 지정할 때는 body 요소 내의 script 요소 부분을 head 요소 내로 이동시키고, 이때 script 요소 내의 코드를 함수로 묶어서 이벤트와 연동시키면 된다.</p></li>
+            
+
+        </ol>
+    </body>
+</html>

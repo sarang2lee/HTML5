@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>
+        Array 객체의 메서드 사용
+    </title>
+</head>
+<body>
+    <script>
+        document.write("<h3> Array 객체의 생성과 메서드 </h3>");
+        let arr = new Array(3);
+        
+        arr[0] = 10;
+        arr[1] = "JavaScript";
+        arr[2] = "Programming";
+
+        document.write("배열의 길이는  " + arr.length + "이고, <br>");
+        document.write("배열의 요소는 <br>");
+        for (i = 0; i < arr.length ; i++)
+            document.write("&nbsp;&nbsp;&nbsp;" + arr[i] + " <br>");
+        document.write("이다. <br><hr>");
+
+        let LandAnimal = ["호랑이", "사자", "표범"];
+        let SeaAnimal = new Array("참치", "고래"); // Array 생성자는 대괄호 []로 호출하지 않습니다.
+
+        document.write("* LandAnimal 배열의 내용: <br>" + LandAnimal.join() + "<br"); // 배열의 갑들을 결합해서 하나의 문자열을 만든다.(join)
+        document.write("* SeaAnimal 배열의 내용: <br>" + SeaAnimal.join() + "<br><br>");
+        document.write("[1] '사자'요소의 인덱스 찾기: <br>" + LandAnimal.indexOf("사자") + "<br>");
+
+        LandAnimal.push("치타") // 배열에 요소 추가하기(push)
+        document.write("[2] push() 이후 LandAnimal 배열의 내용: <br>" + LandAnimal.join(" -> ") + "<br>");
+
+        LandAnimal.shift(); // 배열의 첫 번째 요소를 반환하고 배열에서 제거한다. (shift)
+        document.write("[3] shift() 이후 LandAnimal 배열의 내용: <br>" + LandAnimal.join(" -> ") + "<br>");
+
+        LandAnimal.reverse();
+        document.write("[4] LandAnimal 배열의 역순 출력: <br>" + LandAnimal.join(" -> ") + "<br>");
+
+        animals = LandAnimal.concat(SeaAnimal);     // 다른 배열과 합쳐서 새로운 배열 만들기(concat)
+        document.write("[5] LandAnimal 배열과 SeaAnimfal을 결합한 결과: <br>" + animals.join(" -> ") + "<br>");
+
+        animals.sort();
+        document.write("[6] landAnimal과 SeaAnimal의 결합 결과를 정렬:<br> " +animals.join(" -> ") + "<br>");
+
+        animals.pop(); // 배열의 마지막 요소를 출력하고 제거한다.
+        document.write("[7] pop() 이후의 배열의 내용: <br>" + animals.join(" -> ") + "<br>");
+
+        let tmp = animals.slice(1, 3);
+        document.write("animals 배열의 두 번째부터 세 번째까지 값을 추출: <br>" + tmp.join(" -> ") + "<br>");
+
+    </script>
+</body>
+</html>

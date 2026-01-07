@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>텍스트의 그림자 지정</title>
+    <style>
+        .shadow1 { text-shadow: 0.2em 1em rgb(0, 255, 0);}
+        .shadow2 { text-shadow: 15px 7px 5px rgb(240, 187, 187); }
+        .shadow3 { text-shadow: 7px 7px rgb(234, 176, 176), -5px -5px rgb(168, 178, 216), 7px -7px ;}
+
+        li {background-color: azure; color: cornflowerblue; font-weight: bold; font-size: smaller;}
+    </style>
+    </head>
+
+    <body>
+        <div style="font-size: 25pt; font-weight: bold;">
+            <p class="shadow1">텍스트에 그림자 효과 주기 1 (0.2em 0.2em rgb(0, 255, 0))</p>
+            <p class="shadow2">텍스트에 그림자 효과 주기 2 (7px 7px 5px red)</p>
+            <p class="shadow3">텍스트에 그림자 효과 주기 3 (7px 7px red, -5px 5px yellow, 7px -7px)</p>
+        </div>
+        <hr>
+        <div>
+            <ol>
+                <li>text-shadow: <수평위치> <수직위치> <흐림정도> <그림자색상> | none</li>
+                <li><수평위치> : 그림자의 수평 방향의 위치를 지정(필수, 음수값 가능)</li>
+                <li><수직위치> : 그림자의 수직 방향의 위치를 지정(필수, 음수값 가능)</li>
+                <li><흐림정도> : 그림자가 번지는 정도를 반지름의 길이로 지정(기본값 0)</li>
+                <li><그림자색상> : 그림자의 색상을 지정 (기본값: 검정)</li>
+            </ol>
+        </div>
+    </body>
+</html>

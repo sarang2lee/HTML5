@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            웹 스토리지 사용
+        </title>
+    </head>
+    <body>
+        과목: <input type="text" id="key">
+        학년: <input type="text" id="data"><br><br>
+        <input type="button" onclick="storeData()" value="저장">
+        <input type="button" onclick="retrieveData()" value="검색">
+        <input type="button" onclick="renoveOne()" value="하나 삭제">
+        <input type="button" onclick="removeAll()" value="모두 삭제"> <br>
+        <hr>
+        <div style="border: 2px solid red; width: 450px;">
+            <p><b>저장된 데이터 목록: </b><br>
+                <span id="result"></span></p>
+        </div> 
+        <script>
+            let key = document.getElementById("key");
+            let data = document.getElementById("data");
+            updateView();
+
+            function storeData() {
+                if ( window.localStorage && key.value !== "" ) {
+                        localStorage.setItem(key.value, data.value);
+                        alert("데이터 저장이 완료되었습니다.");
+                        updateView();
+                }
+            }
+            function retrieveData() {
+                if ( window.localStorage && key.value !== "" ) {
+                        let value = localStorage.getItem(key.value);
+                        if ( key.value != null ) data.value = value;
+                        else alert("조회한" + key.value + "의  데이터는 존재하지 않습니다.");
+                }
+            }
+            function removeOne() {
+                localStorage.removeItem(key.value);
+                updateView();
+            }
+            function removeAll() {
+                let answer = confirm ("모든 웹스토리지 데이터를 삭제할까요?");
+                if ( answer ) {
+                    localStorage.clear();
+                    alert("모든 웹스토리지 데이터를 삭제했습니다.");
+                    updateView();
+                }
+            }
+            function updateView() {
+                let str = "";
+                for (let i = 0; i < localStorage.length; i++) {
+                    let _key = localStorage.key(i);
+                    let value = localStorage.getItem(_key);
+
+                    str += `<span onclick="selectKey('${_key}')"
+                                style="cursor:pointer; color:blue;">
+                                (${_key}, ${value})
+                            </span><br>`;
+                }
+                document.getElementById("result").innerHTML = str;
+            }
+            function selectKey(k) {
+                key.value = k;
+                data.value = localStorage.getItem(k);
+}
+
+        </script>
+        <ul style="font-size: small; color: brown;">
+            <p>웹 애플리케이션은 실행 과정에서 발생하는 데이터를 저장하기 위한 공간을 요구한다. <br>간단한 정보들을 로컬 컴퓨터(클라이언트)에 저장하는데 이를 위해서 예전에는 쿠키가 사용되었지만, HTML5에서는 쿠키의 단점을 극복하고 그 역할을 대체하기 위해 <mark>사용자의 로컬 컴퓨터에 데이터를 저장할 수 있는 웹 스토리지 기능이 도입</mark>되었다.</p>
+            <p>웹 스토리지(web storage)는 클라이언트에 데이터를 저장하기 위한 영역으로, 저장되는 데이터는 (키, 값)으로 구성되며, 원하는 데이터의 '값'에 대한 접근은 '키'를 통해서만 가능하다. 따라서 동일한 '키'를 가진 데이터를 중복해서 저장할 수 없다. 여기서 '키'와 '값'은 모두 대소문자가 구별되는 문자열 형식으로만 저장되기 때문에 다른 형식의 데이터는 따옴표("")를 사용하여 문자열로 표시해야 한다.  </p>
+            <p>웹 스토리지는 저장 데이터의 공유 범위와 유효 기간에 따라 두 가지 종류, 즉 로컬 스토리지(local storage)와 세션 스토리지(session strorage)로 나눌 수 있다.</p>
+            <li><b>로컬스토리지(local storage): </b> 데이터에 대한 저장 기간에 제한이 없기 때문에 사용자의 명시적인 삭제 전까지니는 영구 보관하며, 도메인당 별도의 저장영역을 생성하며, 같은 도메인에 속해 있는 모든 윈도우(웹페이지)들은 스토리지에 접근이 가능하다.</li>
+            <li><b>세션스토리지(session storage): </b> 윈도우에서 웹 사이트에 접속하면 생성되고, 해당 윈도우를 닫거나, 웹 브라우저가 종료되면 세션 스토리지가 없어진다. 각 세션마다 별도의 저장영역을 생성하여, 같은 도메인이라 하더라도 다른 윈도우에서 생성되면 스토리지에 접근할 수 없다.</li>
+            <li>이 두 종류의 스토리지에 접근할수 있는 객체가 localStorage, sessionStorage 이다.</li>
+            <p>웹 스토리지와 속성과 메서드는 다음과 같다.</p>
+            <li><b>length: </b>스토리지에 저장되어 있는 데이터의 개수를 반환</li>
+            <li><b>key(index): </b>index 위치에 저장된 데이터의 '키'를 반환</li>
+            <li><b>getItem(key): </b>key에 해당하는 데이터의 '값'을 반환</li>
+            <li><b>setItem(key, value): </b>(key, value) 쌍의 데이터를 스토리지에 저장</li>
+            <li><b>removeItem(key): </b>key에 대응하는 데이터를 삭제</li>
+            <li><b>clear(): </b>스토리지에 저장된 모든 데이터를 삭제</li>
+            <p>스토리지에 데이터를 저장하기 위해서는 setItem() 메서드를 사용하거나 키를 사용하여 직접 저장할 수 있다.</p>
+            <li><b>localStorage.setItem(key, value): </b>localStorage.setItem("HTML5", "2"); </li>
+            <li><b>localStorage.key = value; </b>localSTorage.HTML5 = "2"; </li>
+            <li><b>localStorage[key]: </b>localStorage["HTML5"] = "2";  </li>
+            <p>스토리지에 저장되어 있는 값을 알기 위해서는 getItem() 메서드를 사용하거나 또는 키에 직접 전급해서 값을 가져올 수 있다..</p>
+            <li><b>let value = localStorage.getItem(key): </b>let value = localStorage.getItem("HTML5"); </li>
+            <li><b>let value = localStorage.key; </b>let value = localSTorage.HTML5; </li>
+            <li><b>let value = localStorage[key]: </b>let value = localStorage["HTML5"];  </li>
+            <p>스토리지에 저장된 데이터의 삭제는 하나의 데이터를 삭제하기 위해서는 removeItem()메서드를 사용하거나 직접 키를 사용하면 된다. 한편 'localStorage.clear()'와 같이 clear() 메서드를 사용하면 로컬스토리지에 저장되어 있는 모든 데이터를 삭제한다.</p>
+            <li><b>localStorage.removeItem(key): </b>localStorage.removeItem("HTML5"); </li>
+            <li><b>delete localStorage.key; </b>delete localSTorage.HTML5; </li>
+            <li><b>delete localStorage[key]: </b>delete localStorage["HTML5"];  </li>
+        </ul>
+    </body>
+</html>

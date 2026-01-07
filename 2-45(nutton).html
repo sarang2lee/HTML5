@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>2.8.6 버튼 만들기</title>
+    </head>
+    <body>
+        <div style="background-color: rgb(225, 225, 250);">
+            <form>
+                <h4>input 요소로 생성한 버튼</h4>
+                이름: <input type="text"><br>
+                닉네임: <input type="text"><br>
+<hr>
+                submit 버튼: &nbsp;&nbsp;<input type="submit" value="로그인"><br>
+                reset 버튼: &nbsp;&nbsp;<input type="reset" value="다시 입력"><br>
+                image 버튼: &nbsp;&nbsp;<input type="image" src="image/20251109_114743.jpg" width="40" height="40" alt="제출버튼"><br>
+                button 버튼: &nbsp;&nbsp;<input type="button" value="클릭해 보세요!" onclick="alert('안녕하세요')"><br>
+<hr>
+                <h4 요소로 생성한 버튼></h4>
+                <button type="button">클릭해 보세요!</button> &nbsp;&nbsp;
+                <button type="button"><img src="image/20251211_134817.jpg" width="50"></button>
+            </form>
+        </div>
+        <div style="background-color: rgb(204, 244, 244);">
+            <small>
+            <ul>
+                <li>input 요소의 type 속성으로 네 가지 형태의 버튼을 생성할 수 있다.</li>
+                <ol type="a">
+                    <li>제출(type="submit")은 웹 폼을 통해서 사용자가 입력한 폼 데이터를 form 요소와 action 속성에서 지정한 웹 서버로 전송하는 역할을 수행하며,</li>
+                    <li>이미지를 사용해서 제출 버튼의 기능을 수행하는 것이 이미지 버튼(type="image")이다.</li>
+                    <li>리셋 버튼(type="reset")은 폼에 입력하고 있는 데이터를 모두 지우고 초기화한다.</li>
+                    <li>일반버튼(type="button")은 특정 기능을 수행하지 않고 버튼의 클릭을 통하여 자바스크립트 코드를 수행하는 경우에 사용된다.</li>
+                </ol>
+                <li>이런 버튼에서는 기본적으로 value 속성을 사용하여 버튼 위에 표시되는 버튼의 이름을 지정하며, 이를 생략하는 경우 크롬 웹 브라우저의 경우 제출 버튼과 리셋 버튼의 이름이 각각 '제출'과 '초기화'라고 표시된다.</li>
+                <li>이미지 버튼의 경우 value 속성 대신 img 요소에서처럼 src, width, height, alt 속성을 사용한다.</li>
+                <br>
+                <li>button 요소는 클릭할 수 있는 버튼을 정의하는 요소로서 &lt;input type="button"...&gt;으로 생성한 버튼과 달리 button 요소는 텍스트나 이미지와 같은 콘텐츠도 버튼 위에 표시할 수 있다. 주요 속성으로 type, name, value 등을 가지며, <br>버튼의 종류를 나타내는 type 속성은 button, submit, reset 값 중에서 하나를 항상 지정해야 한다.</li>
+            </ul>
+            </small>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            클래스명을 이용한 방법(getElementsByClassName)
+        </title>
+        <style>
+            .bgcolor {width: 500px; height: 100px; background: yellow;text-align: center;}
+        </style>
+    </head>
+    <body>
+        <h3 class="bgcolor">클래스명을 이용한 요소 접근</h3>
+        <p class="bgcolor">사용 메서드: </p>
+        <div class="bgcolor">동일한 요소에 대해서 클래스는 중복 사용할 수 있으므로, 이것도 가져오겠지</div>
+        <div class="bgcolor">getElementsbyClassName() </div>
+
+        <script>
+            let myClass = document.getElementsByClassName("bgcolor");
+            document.write("<br><hr><b>동일한 class 명을 사용하는 요소의 내용: </b>");
+            document.write("<ul>");
+            for (let i = 0; i < myClass.length; i++)
+                document.write("<li>" + myClass[i].innerHTML + "</li>");
+            document.write("</ul>")
+          </script>
+          <hr>
+        <ul>
+    <li><p>HTML은 각 요소를 구분하기 위하여 id 속성을 사용한다. HTML 요소가 id 속성을 사용하는 경우 이를 이용해서 해당 DOM 객체에 접근할 수 있으며, id 속성값을 매개변수로 사용하는 document 객체의 getElementById() 메서드를 호출하면 된다.</p></li>
+    <li><p>HTML 문서에서 id 속성의 값은 요소의 정체성을 표현하므로 중복되지 않고 오직 하나의 요소에서만 사용해야 한다. 따라서 id 속성을 사용하면 원하는 요소에 해당하는 DOM 객체만 가장 정확하게 찾을 수 있다. 객체를 찾은 후에 시작태그와 종료태그 사이에 있는 요소 내용에 접근하려면 innerHTML 속성을 사용한다.</p></li>
+    <li><p><b>id 속성은 여러 개 쓸 수 있지만, 같은 id 값은 한 번만 쓸 수 있다</b></p></li>
+    <li><p>document 객체의 getElementsByTagName() 메서드를 사용하면 지정한 요소 이름을 사용하는 모든 객체를 리스트 형태로 반환한다.</p></li>
+        </ul>
+    </body>
+</html>

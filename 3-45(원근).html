@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            원근 속성
+        </title>
+        <style>
+            #div1 { position:relative;
+                    height: 150px; width: 180px;
+                    margin: 60px; padding: 10px;
+                    border: 1px solid red;
+                    perspective: 250px;
+                    perspective-origin: left top;
+                 }
+            #div2 { padding: 50px; background-color: violet;
+                    border: 1px solid black; position: absolute;
+                    transform: rotateX(45deg);}
+
+        </style>
+    </head>
+    <body>
+        <div id="div1">
+            <div id="div2">원근 속성</div>
+        </div>
+
+    <ul style="font-size: x-small;">
+        <li><p>transform-origin 속성: transform 속성과 함께 사용되어 요소를 회전시키거나 기울일 때 기준점을 지정하기 위한 속성이다.  <br>앞에서 살펴본 바와 같이, 요소 회전이나 요소 기울임 등은 기본적으로 요소의 중앙점을 기준으로 수행되지만, 이 속성을 사용하면 변형의 기준점을 변경할 수 있다. <br>만약 2D 변환의 경우 오른쪽 상단을 기준으로 변환을 적용하려면 right top 또는 100% 0%로 지정한다.</p></li>
+        <ul>
+            <li><p><b>transform-origin:</b>&lt;x축> &lt;y축> &lt;z축>;</p></li>
+            <li>&lt;x축>: (기본값:center 또는 50%) left | center | right | &lt;길이></li>
+            <li>&lt;y축>: (기본값:center 또는 50%) top | center | bottom | &lt;길이></li>
+            <li>&lt;z축>: (기본값 0) &lt;길이></li>
+        </ul>
+        <li><p>perspective 속성과 perspective-origin 속성: perspective 속성은 3차원 공간에서 해당 요소와 관측점 거리를 지정해서 원근감을 조절하여 요소를 보여 주기 위한 것으로, 거리에 해당하는 속성값은 0보다 커야 하며 값이 클수록 사용자로부터 멀게 보인다. 한편 이 속성은 해당 요소에 적용되는 것이 아니라 자식 요소가 원근감을 가진다.</p></li>
+        <ul>
+            <li><p><b>perspective: </b>none | &lt;길이></p></li>
+            <li>&lt;길이>: 요소가 투영되는 중심까지의 거리</li>
+        </ul>
+        <li><p>한편, perspective 속성과 함께 사용되는 perspective-origin 속성은 원근을 조절할 때 기준점을 지정하는 속성이다.</p></li>
+        <ul>
+            <li><p><b>perspective-origin: </b>&lt;x축 &lt;y축></p></li>
+            <li>&lt;x축>: (기본값:50%) left | center | right | &lt;길이> | %</li>            
+            <li>&lt;y축>: (기본값:50%) top | center | bottom | &lt;길이> | %</li>            
+        </ul>
+
+    </ol>
+    </body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            window 객체의 setTimeout() 메서드의 사용
+        </title>
+
+    </head>
+    <body>
+        <p>영상을 클릭하면 새 창으로 큰 크기의 영상을 보고 2초 후에는 자동으로 원래 창으로 돌아옵니다.</p>
+        <img src="image/koala.jpg" onclick="bigImage()" width="100">
+        <p>setTimeout() 메서드를 이용해서 시계나 움직이는 문자열과 같이 일정한 시간 간격으로 반복적인 일을 수행하려면 setTimeout() 메서드를 호출하는 함수가 끝나기 전에 다시 setTimeout()를 호출하는 재귀적 호출 방식으로 함수를 사용해야 한다.</p>
+        <script>
+            function bigImage() {
+                window.open("bigimage.html", "");
+            }
+        </script>
+    <ul style="font-size: smaller;">
+        <li><p>open() 메서드의 첫 번째 인자에는 새롭게 생성된 윈도우에 표시할 HTML 문서의 URL을 지정한다. 두 번째 인자에는 HTML의 target 속성과 같이 윈도우가 열릴 타깃을 지정하거나 단순히 윈도우의 이름을 지정하며, HTML의 target 속성값인  _blank, _self 등을 그대로 사용하면 된다. 세 번째 인자는 윈도우의 속성 리스트<small>(속성=값, 속성-값, ...)</small>를 설정한다. 이 속성리스트는 큰따옴표 하나로 묶고 그 안에서는 큰따옴표를 사용하지 않는다. <br> 이 세개의 인자는 모두 선택적으로 사용되며, 새로운 빈 윈도우를 만들 때는 간단히 window.open() 또는 window.open("", "", "")을 사용할 수 있다. </p></li>
+        <li><p>open() 메서드의 세 번째 인자에서 사용하는 속성의 종류: <b>height, width, left, tip, location, menubar, status, resizable</b></p></li>
+        <br>
+        <li><p>브라우저 객체 모델(BOM, Browser Object Model)은 웹 브라우저를 객체로 표현한 것이다.</p></li>
+        <li><p>window 객체가 최상위 객체이며, 자식 객체로서 <br>HTML 문서를 나타내는 <b>document</b> 객체<small>(DOM 객체의 최상위 객체)</small>, 사용자가 방문한 URL을 저장하고 관리하는 <b>history</b> 객체, 현재 URL에 대한 정보를 갖고 있는 <b>location</b> 객체, 현재 사용 중인 웹 브라우저에 대한 정보를 관리하는 <b>navigator</b> 객체, 스크린 장치에 대한 정보를 관리하는 <b>screen</b> 객체를 갖는다.</p></li>
+        <li><p>자바스크립트에서 이러한 객체의 속성과 메서드를 이용하면 웹 브라우저와 웹 브라우저에서 실행되는 환경을 제어할 수 있다.<b><small>W3C에서는 BOM에 대한 표준을 제공하지 않는다. 따라서 구체적인 BOM 객체의 종류 및 관련된 메서드와 속성은 웹 브라우저마다 다를 수 있다.</small></b></p></li>
+        <li><p>특정 객체의 속성과 메서드를 사용하려면 최상위 객체인 window 객체부터 순서대로 점(.)으로 구분해서 지정하면 된다. <br>예를 들어, 지금까지 가장 많이 사용한 문장인 document.write()는 window 객체에서 파생된 개체이므로 window.document.write()라고 표시해야 하지만 이러한 작업이 너무 많다 보니 디폴트 객체인 window를 생략한 것이다.</p></li>
+        <li><p>window 객체를 제외한 나머지 history, location, navigator, screen 객체의 속성과 메서드는 다음과 같다.</p></li>
+        <ul>
+            <li><b>history:</b> (속성) hash, host, hostname, href, pathname, port, protocol 등   (메서드) assign(), reload(), replace()</li>
+            <li><b>location:</b> (속성) length (메서드) back(), forward(), go()</li>            
+            <li><b>navigator:</b> (속성) appCodeName, appName, appVersion, language, platform, product, vendor 등 (메서드) javaEnabled()</li> 
+            <li><b>screen:</b> (속성) availHeight, availWidth, pixelDepth, colorDepth, height, width (메서드)  </li>
+        </ul>
+        <li><p><b>window 객체의 주요 메서드는 다음과 같다.</b></p></li>
+    <ul>
+            <li><b>open()</b> 새로운 윈도우를 엶</li>
+            <li><b>close()</b> 열린 창을 닫음</li>
+            <li><b>setInterval()</b> 일정 시간 간격으로 함수를 반복적으로 호울. 함수 수행을 중지하기 위해서 clearInterval() 사용</li>
+            <li><b>setTimeout()</b> 일정 시간 후에 지정 함수를 수행. 중지하기 위해서 clearTimeout()을 사용</li>
+            <li><b>alert()</b> 경고 창을 표시</li>
+            <li><b>confirm()</b> 확인 창을 표시</li>
+            <li><b>prompt()</b> 입력 창을 표시</li>
+            <li><b>moveBy(폭, 넓이)</b> 윈도우를 현재 위치에서 지정한 픽셀만큼 이동</li>
+            <li><b>moveTo(x좌표, y좌표)</b> 윈도우를 지정한 위치로 이동</li>
+            <li><b>resizeBy(폭, 넓이)</b> 윈도우의 크기를 지정된 크기만큼 변경</li>
+            <li><b>resizeTo(x좌표, y좌표)</b> 윈도우의 크기를 지정한 크기로 변경</li>
+        </ul>
+    </ul>
+</html>

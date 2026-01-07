@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>2-26(비디오를 재생하는 video 요소)</title>
+    </head>
+    <body>
+        <div style="background-color: snow;">
+            <ol tytpe="i" start="0" reversed>
+                <li>video 요소는 audio 요소의 속성(autoplay, contgrols, loop, muted, preload, src)을 모두 그대로 사용하며, 이외에 width, height, poster 속성을 추가로 사용한다.</li>
+                <li>poster 속성은 지정한 비디오 테이터가 설정되어 있지 않거나 비디오가 로딩되는 동안에 보여 줄 이미지를 지정한다.</li>
+                <li>audio 요소와 마찬가지로 src 속성을 대신하여 하위요소로 source를 사용해서 서로 다른 파일들을 동시에 지정하여 재생할 수 있다.</li>
+                <li>source 소스의 type 속성에는 파일 형식에 따라 "video/mp4, video/webm, video/ogg"와 같은 MIME 형식을 지정한다.이 source의 하위속성은 src, type이 있다.</li>
+                <li>한편, 오디오 또는 비디오 콘텐츠를 재생할 때 특정 구간을 지정하여 재생할 수 있다. <br> audio/video 요소의 src 속성의 값을 지정할 때 '#t=[시작시간][,종료시간]'을 붙여서 지정하면, 시작시간부터 재생을 시작하여 종료시간까지 재생을 한다. 시작시간이나 종료시간의 지정은 '시:분:초' 형식을 사용한다. </li>
+            </ol>
+            <hr>
+        </div>
+        <hr>
+        <div style="background-color: wheat;">
+            비디오 재생: <br>
+            <video controls width="100%" height="400" poster="image/20251204_192606.jpg">
+                <source src="video/3078506-hd_1920_1080_30fps.webm" type="video/webm">
+                <source src="video/3078506-hd_1920_1080_30fps.ogv" type="video/ogg">
+                <source src="video/3078506-hd_1920_1080_30fps.mp4" type="video/mp4">
+                현재의 웹 브라우저는 HTML5의 video 요소를 지원하지 않습니다.
+            </video>
+        </div>
+        <div style="background-color: rgb(90, 86, 79);">
+            비디오 재생(재생시간 지정): <br>
+            <video src="video/3078506-hd_1920_1080_30fps.mp4#t=20,30" controls autoplay width="100%" height="400" poster="image/20251130_122130.jpg">
+                현재의 웹 브라우저는 HTML5의 video 요소를 지원하지 않습니다.
+            </video>
+            <hr> 
+        </div>    
+    </body>
+</html>

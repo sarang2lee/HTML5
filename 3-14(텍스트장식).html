@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>텍스트 장식 속성</title>
+        <style>
+            .text1 { text-decoration-line: line-through; 
+                     text-decoration-color: red;
+                     text-decoration-style: wavy;
+                     text-decoration-thickness: 3px;
+                    }
+            .text2 {text-decoration: underline overline blue dotted 20%;}
+            .text3 {text-decoration: underline overline rgb(145, 145, 224) solid 20%;}
+            .text4 {text-decoration: underline overline rgb(97, 97, 129) dashed 20%;}
+        </style>
+    </head>
+    <body>
+        <div style="background-color: azure;">
+            <ul>
+                <li class="text3">text-decoration-line: none | underline | overline | line-through ;  하나 이상의 속성값을 동시에 사용할 수 있음</li>
+                <li>text-decoration-color: 색상</li>
+                <li>text-decoration-style: solid | double | dotted | dashed | wavy ; </li>
+                <li>text-decoration-thickness: auto | <길이> | % ; </li>
+                <li>text-decoration: text-decoration-line값(필수) text-decoration-color값 text-decoration-style값 text-decoration-thickness값 </li>
+            </ul><hr>
+            <p class="text1">텍스트 장식 line-through red wavy 3px </p>
+            <p class="text2">일괄 지정 underline overline blue dotted 20%</p>
+            <p class="text3">일괄 지정 underline overline blue solid 20%</p>
+            <p class="text4">일괄 지정 underline overline blue dashed 20%</p>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>2-42(데이터 리스트에서의 선택)</title>
+    </head>
+    <body>
+        <div style="background-color: cadetblue;">
+            <ol type="I">
+                <li>select 요소는 드롭다운 리스트를 만들 때 사용하는 것으로, 리스트에서 선택할 수 있는 옵션을 정의하기 위한 하위 요소로서 option 요소를 함께 사용한다.</li>
+                <li>select 요소는 드롭다운 리스트의 이름을 지정하는 name 속성, 한 번에 화면에 보이는 항목의 개수를 지정하는 size 속성, 여러 항목을 한 번에 선택할 수 있도록 지정하는 multiple 속성을 사용하며, 이 밖에도 autofocus, disabled, form, required 속성도 사용할 수 있다. </li>
+                <li>또한 드롭다운 리스트에서 연관된 항목들으 그룹핑하기 위한 optgroup 요소도 select 요소 내에서 함께 사용할 수 있다.</li>
+                <li>option 요소는 옵션 리스트에서 각 옵션을 정의하기 위해 select 요소와 datalist 요소의 하위 요소로만 사용되며, 해당 옵션을 비활성화시키는 disabled 속성, 웹 페이지가 로드될 때 미리 선택될 초기 옵션을 지정하는 selected 속성, 그리고 서버로 전달되는 항목의 값을 지정하는 value 속성 등이 사용된다. </li>
+                <li>datalist 요소는 input 요소의 텍스트 타입(type="text")에 대한 옵션 리스트를 지정하는 것으로, 지정한 텍스트 타입이 포커스를 받으면 미리 입력한 옵션이 드롭다운 형태로 표시된다.<br> 이때 <mark>input 요소와 datalist 요소를 연동시키기 위해서 input 요소의 list 속성과 datalist 요소의 id 속성을 동일한 값으로 지정</mark>해야 한다. <br>그리고 datalist 요소 내의 각 옵션은 select 요소에서처럼 option 요소를 사용하여 지정한다.</li>
+                <ul><b>
+                    <li>datalist 요소는 input 요소에 대해 선택 가능한 미리 정의된 값의 목록을 제공한다.</li>
+                    <li>&lt;datalist&lt;datalist&gt; = “선택을 강요하지 않는 자동완성 목록”&gt; = “선택을 강요하지 않는 자동완성 목록”</li>
+                    <li>브라우저에서 보이는 모습: input에 커서 두고 타이핑, 일치하는 option들이 드롭다운으로 표시, 엔터 / 클릭으로 선택 가능, 📌 UI 모양은 브라우저마다 다름 (CSS로 거의 제어 불가)</li>
+                    <li>datalist 요소는 목록에 없는 값의 입력은 가능하지만,  복수 선택은 불가능하다. 하지만 select 요소와는 달리 자동완성 기능은 제공한다.</li>
+                    </b>
+                </ul>
+                <ul>
+                    <li>size의 속성값을 5로 변경하고 multiple 속성을 지정해서 실행시키면 리스트에서 지정한 5개의 모든 옵션을 한꺼번에 볼 수 있으며, multiple 속성을 지정했으므로 Ctrl 이나 Shift 키를 누른 상태에서 원하는 항목을 클릭해서 여러 항목을 동시에 선택할 수 있다.</li>
+                    <li></li>
+                </ul>
+            </ol>
+        </div>
+        <hr>
+        <div style="background-color: chartreuse;">
+            <h4>select 요소</h4>
+            <form>
+                과목<br>
+                <select name="subject" size="5" multiple>
+                    <option value="java">Java Programming</option>
+                    <option value="html" selected>HTML5 웹 프로그래밍</option>
+                    <option value="algo">알고리즘</option>
+                    <option value="dc">디지털 논리회로</option>
+                    <option value="db">J데이터베이스시스템</option>
+                </select>
+                <hr>
+                <h4>datalist 요소</h4>
+                <p>웹 브라우저:
+                    <input type="text" list="browsers"></p>
+                    <datalist id="browsers" multiple>
+                        <option value="Edge"></option>
+                        <option value="Firefox"></option>
+                        <option value="Chrome" selected></option>
+                        <option value="Opera"></option>
+                        <option value="Safari" disabled></option>
+                    </datalist>
+            </form>
+        </div>
+<hr>
+    </body>
+</html>

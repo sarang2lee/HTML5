@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            transform: translate, scale
+        </title>
+        <style>
+            div { border: 5px black solid;}
+            .block {width: 300px;height: 300px;font-weight:500;margin: 50px; border: 3px solid blue}
+            .transDiv1 {width: 300px; height: 300px;background-color: rgb(226, 227, 211); font-size: smaller; 
+                    transform: translate(50px, 50px) scale(1.3, 1.2);}
+            .transDiv2 {width: 300px; height: 300px;background-color: rgb(143, 178, 226); font-size: smaller; 
+                    transform: translate(50px, 50px) rotate(60deg); }
+            .transDiv3 {width: 300px; height: 300px;background-color: rgb(205, 34, 165); font-size: smaller; 
+                    transform: translate(50px, 50px) skew(10deg, 5deg); }
+            .transDiv4 {width: 300px; height: 300px;background-color: rgb(143, 178, 226); font-size: smaller; 
+                    transform: matrix(1, 0, 0.5, 1, 150, 0); }
+            .transDiv5 {width: 300px; height: 300px;background-color: rgb(223, 229, 132); font-size: smaller; 
+                    transform: translate(50px, 50px) scale(1.3, 0.8) rotate(15deg) skew(20deg); }
+        </style>
+    </head>
+    <body>
+        <div class="block">
+            <div class="transDiv1">변환(transform):<br>translate(50px, 50px) scale(1.3, 1.2);</div>
+        </div>
+        <div class="block">
+            <div class="transDiv2">변환(transform):<br>translate(50px, 50px) rotate(60deg);</div>
+        </div>
+        <div class="block">
+            <div class="transDiv3">변환(transform):<br>translate(50px, 50px) skew(30deg, 30deg)</div>
+        </div>
+        <div class="block">
+            <div class="transDiv4">변환(transform):<br>transform: matrix(1, 0, 0.5, 1, 150, 0)</div>
+        </div>
+        <div class="block">
+            <div class="transDiv5">변환(transform):<br>translate(100px, 100px) scale(1.5, 0.8) rotate(30deg) skew(40deg)</div>
+        </div>
+
+        <p style="font-size: smaller;">- div 요소 안에 div 요소를 넣었고, 안쪽의 div 요소를 150px 150px translate(이동)하고 백그라운드 칼라와 크기도 변경</p>
+    </body>
+</html>

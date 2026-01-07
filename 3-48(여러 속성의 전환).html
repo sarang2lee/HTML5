@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            여러 속성의 전환
+        </title>
+        <style>
+            div { 
+            width: 150px; height: 100px;
+            position: relative; left: 10px; background: violet;
+            transition-property: width, left, background-color;
+            transition-duration: 2s, 2s, 2s;
+            transition-timing-function: ease-in, linear, ease-in-out;
+            transition-delay: 0s, 1s, 1s;}
+            div:active {
+            width: 300px;
+            left: 200px;
+            background-color: rgb(248, 183, 183);
+            }
+        </style>
+    </head>
+    <body>
+        <div>여러 요소에 대한 transition 속성</div>
+    </body>
+    <p>여러 요소에 대해서 전환 효과를 지정하는 경우에는 각 속성에서 속성값을 콤마(,)로 구분해서 차례대로 나열하면 된다.</p>
+    <p>한편, transition 속성을 이용하면 전환과 관련된 네 개의 속성(-property, -duration, -timing-function, -delay)을 한 번에 지정할 수 있으며, transition-function 속성값과 transition-delay 속성값은 생략할 수 있다.</p>
+    <p>예제의 속성을 일괄로 지정하면 다음과 같다.</p>
+    <p><b>transition: width 2s ease-in 0s, left 2s linear 1s, color 2s ease-ion-out 1s;</b></p>
+    <p><b>기본적으로는 에니메이션이 가능한 속성값에 대해서만 transition 속성 적용이 가능하다. 즉 길이, 숫자, 백분율, 색상과 같은 속성값에 대해서만 적용 가능하다.</b></p>
+</html>

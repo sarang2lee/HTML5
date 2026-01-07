@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>
+        변수의 선언과 사용
+    </title>
+</head>
+<body>
+<script>
+    let x = "이창우";  // 함수 밖에서 let으로 선언된 지역변수, 값을 선언하면 함수 내로 값이 전달된다,
+    function func1() {
+        let y;
+        document.write("------ 함수 안에서 화면 출력 -------<br><br>");
+        document.write("변수 x " + x + "<br>");
+
+        x = "홍길동";
+        y = 30;
+        document.write("이름: " + x + ", 나이: " + y + "<br>");
+          
+        x = 175.5;  // 변수값을 문자형에서 숫자로 변경
+        document.write("신장: " + x + "<br>"); //같은 변수 x의 값을 변경해서 출력
+
+        addr = "서울 대학로"; //let없이 선언된 변수는 변수 선언이라기보다는 전역변수에 값을 대입했다고 보는 게 맞을 것 같음       document.write("주소: " + addr + "<br>");
+        document.write("<hr>")
+
+    }
+    func1();
+    document.write("------ 함수 밖에서 화면 출력 -------<br><br>");
+    document.write("변수: " + x + "<br>");
+    document.write("주소: " + addr + "<br>");
+</script>
+<ul>
+    <h3>자바스크립트 선언 방식</h3>
+    <li><p>내부 스크립트 방식: <br>&nbsp;&nbsp;&nbsp;&nbsp;<b>&lt;script> document.write("Welcome to JavaScript") &lt;/script></b></p></li>
+    <li><p>외부 스크립트 방식: <br>&nbsp;&nbsp;&nbsp;&nbsp;<b>&lt;script src = "Hello.js"> &lt;/script></b></p></li>
+    <li><p>인라인 스크립트 방식: <br>&nbsp;&nbsp;&nbsp;&nbsp;<b>&lt;button type="button" onclick="alert('Welcome to JavaScript')">Click me!> &lt;/button></b></p></li>
+    <br><h3>연산자의 우선순위: 괄 논 거곱 곱 더</h3>
+    <li><p>mouseclick이 이벤트 객체로 존재하지 않는 이유는 클릭 이벤트는 이미 마우스 입력으로 정의되어 있어서 표준 이벤트 이름이 그냥 click이기 때문이다.</p></li>
+</ul>
+</body>
+</html>

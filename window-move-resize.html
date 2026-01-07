@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<head>
+    <title>
+        윈도우의 크기 및 위치를 조절하는 메서드의 사용
+    </title>
+    <body onload="window.resizeTo(500, 300)">
+        <p>웹 브라우저 크기 조정</p>
+        <input type="button" value="확대" onclick="window.resizeBy(20, 20)"> 
+        <input type="button" value="축소" onclick="window.resizeBy(-20, -20)"> <br><br>
+        <p>웹 브라우저 위치의 조정</p>
+        <input type="button" value="상" onclick="window.moveBy(0, -20)"> 
+        <input type="button" value="하" onclick="window.moveBy(0, 20)"> 
+        <input type="button" value="좌" onclick="window.moveBy(-20, 0)"> 
+        <input type="button" value="우" onclick="window.moveBy(20, 0)"> 
+    </body>
+</head>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>CSS 적용의 우선순위</title>
+            <!-- 외부 파일(mystyle.css)의 내용: body { background-color: yellow} -->
+            <link rel="stylesheet" href="mystyle.css">
+            <!-- style 요소 -->
+        <style>
+            body {background-color: rgb(218, 239, 248);}
+            pre { tab-size: 4;  tab-size: 4; -moz-tab-size: 4; /* Firefox 대응 */ }
+        </style>
+    </head>
+    <body style="background-color: rgb(155, 246, 246);">
+        <p>CSS 적용의 우선순위</p>
+        <div style="background-color: azure;">
+    <pre>
+         <b>  표기	        소속 언어	사용 위치</b>
+            
+            속성="값"	    HTML	    태그 내부
+            속성=값	        HTML	    태그 내부
+            속성	        HTML	    Boolean 속성
+            속성: 값	    CSS	        style, .css
+            속성: 값        JS 객체	    스크립트
+            "속성": "값"	JSON	    데이터
+            </pre>
+            <p>&lt;pre&gt;는 공백과 줄바꿈은 보존하지만, 탭은 브라우저가 해석하므로 완벽히 동일하게 보장되지 않습니다. → tab-size를 CSS로 명시하는 것이 정답입니다.</p>
+            <p>W3C에서는 body 요소 내부에서 가장 가까이 적용된 스타일이 우선권을 갖도록 하고 있어, "style 속성을 이용한 방법 > style 요소를 사용한 방법 > 외부 파일을 사용한 방법 > 웹 브라우저 디폴트 스타일"의 우선순위를 갖는다.</p>
+        </div>
+        
+    </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            테두리 속성의 사용
+        </title>
+        <style>
+            div { width: 150px; height: 150px; margin: 20px; padding: 10px; font-size: 14pt; float: left;}
+            .border1 { border-style: solid; border-width: 3px 10px thick 20px; border-color: blue;}
+            .border2 { border: 5px dashed blue;}
+            .b-radius1 { border-radius: 30px / 30px; border: 10px solid blue;}
+            .b-radius2 { border-radius: 15px 50px 30px 20px / 30px 25px 10px 20px; border: 5px double red;}
+            .b-shadow1 { border: 5px solid magneta; border-radius: 50px 0; box-shadow: 10px 15px green;}
+            .b-shadow2 { border: 5px dotted blue; border-radius: 10px 20px 30px 40px; box-shadow: 10px 10px 15px 20px red ;}
+            .b-shadow3 { border: 5px dotted blue; border-radius: 10px 20px 30px 40px; box-shadow: 10px 10px 15px 20px red inset;}
+        </style>
+    </head>
+    <body>
+        <ul style="font-size: smaller;">
+            <li><p>border 속성은 테두리의 굵기, 스타일, 색상을 한꺼번에 지정하는 것으로, 테두리의 스타일을 나타내는 속성은 반드시 지정해야 한다. <br>테두리의 굵기, 스타일, 색상을 개별적으로 지정하는 경우에는 각각 border-width, border-sttyle, border-color 속성을 사용한다.<br> 각 방향을 명시적으로 표시해서 굵기, 스타일, 색상을 지정하기 위해서는 'border-방향-width'등과 같은 형태의 속성을 사용한다.</p></li>
+            <li><p>border-radius 속성은 요소 박스의 각 모서리를 둥글게 지정하는 속성으로 'border-radius: X1 X2 X3 X4 / Y1 Y2 Y3 Y4'와 같이 '/'로 구분되는 최대 8개의 값을 가질 수 있다. 이때 '/'와 Y값들이 생략되면 Y1~Y4는 X1~X4와 동일한 값을 가지며, X1~X4에 해당하는 값의 개수에 따라 적용되는 모서리가 달라진다.</p></li>
+            <ul>
+                <li>X1 X2 X3 X4 : 상좌, 상우, 하우, 하좌</li>
+                <li>X1 X2 X3 : 상좌, 상우하좌, 하우</li>
+                <li>X1 X2 : 상좌/하우, 상우/하좌</li>
+                <li>X1: 상좌/상우/하우/하좌(전부)</li>
+                <br>
+                <li>각 모서리별로 둥글게 지정하는 경우에는 border-top-left-radius와 같이 방향 속성을 지정하여 사용한다.</li>
+            </ul>
+            <li><p>box-shadow 속성은 박스 요소에 하나 이상의 그림자 스타일을 정하기 위한 것이다. </p></li>
+            <ul>
+                <li><b>box-shadow: </b>none | <수평위치> <수직위치> <흐림정도> <퍼진거리> <색상> [inset] ;</li>
+                <li>none: (기본값) 그림자를 지정하지 않음</li>
+                <li><수평위치>, <수직위치>: 그림자의 수평 방향과 수직 방향의 위치 지정(필수 지정, 음수 가능)</li>
+                <li><흐림정도>: 그림자가 흐려지는(blur) 정도를 지정</li>
+                <li><퍼진거리>: 그림자의  크기를 지정(음수 가능)</li>
+                <li><색상>: 그림자의 색상을 지정(기본값: 검은색)</li>
+                <li>inset: 박스 내부(안쪽) 그림자로 지정</li>
+            </ul>
+        </ul>
+        <hr>
+        <h3> border, border-radius, box-shadow 속성</h3>
+        <div class="border1">border(개별 지정)</div>
+        <div class="border2">border(일괄 지정)</div>
+        <div class="b-radius1"> border-radius 1</div>
+        <div class="b-radius2">border-radius 2</div>
+        <div class="b-shadow1">border-radius box-shadow 1</div>
+        <div class="b-shadow2">border-radius box-shadow 2</div>
+        <div class="b-shadow3">border-radius box-shadow 3 (inset)</div>
+    </body>
+</html>

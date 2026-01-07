@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            비디오 재생, 일시정지 및 화면 크기의 제어
+        </title>
+
+                <script>
+            let myVideo, play;
+            function init() {
+                myVideo = document.getElementById("video");
+                play = document.getElementById('play')
+                isSupp = myVideo.canPlayType("video/mp4");
+                if (isSupp != "") {  // 파일 형식을 지원하는 경우
+                    myVideo.src="video/video02.mp4";
+                    myVideo.load(); }
+            }
+
+            function playPause() {
+                if (myVideo.paused) { myVideo.play(); play.innerHTML = "일시정지"; }
+                else {myVideo.pause(); play.innerHTML = "재생하기"; }
+            }
+            function sizeUp() { myVideo.width += 50; }
+            function sizeDown() { myVideo.width -= 50; }
+            function sizeNormal() { myVideo.width = 350; }
+        </script>
+
+    </head>
+    <body onload="init();">
+        <div style="text-align:center">
+            <button id="play" onclick="playPause()">재생하기</button>
+            <button onclick="sizeUp()">큰 화면(50씩 커짐)</button>
+            <button onclick="sizeDown()">작은 화면(50씩 작아짐)</button>
+            <button onclick="sizeNormal()">원래 크기(350)의 화면</button>
+            <br><br>
+            <video id="video" width="350">
+                이 웹 브라우저는 video 요소를 지원하지 않습니다.
+            </video>
+        </div>
+        <ul style="font-size: smaller;" color="purple">
+            <li>미디어 파일의 재생을 위한 메서드</li>
+            <ul>
+            <li>load(): 미디어 파일을 로드</li>
+            <li>play(): 미디어 파일을 로드</li>
+            <li>pause(): 미디어 파일을 로드</li>
+            <li>canPlayType(): 웹 브라우저가 특정 미디어 파일 형식을 재생할 수 있는지를 반환. 반환값: probably, maybe, " "(빈 문자열)</li>
+            </ul>
+            <li>미디어 파일의 제어와 상태 속성/li>
+                <ul>
+                    <li><b>autoplay: </b>미디어 파일이 로드되면서 바로 자동으로 재생 여부의 지정/반환</li>
+                    <li><b>controls: </b>플리에어의 표시 여부의 지정/반환</li>
+                    <li><b>currentSrc: </b>재생 중인 미디어 파일의 현재 URL 반환</li>
+                    <li><b>currentTime: </b>미디어 파일의 현재 재생 위치를 초 단위로 지정/반환</li>
+                    <li><b>defaultMuted: </b>기본 음소거 상태의 지정/반환</li>
+                    <li><b>defaultPlaybackRate: </b>기본 재생 속도를 지정/반환(기본속도: 1.0)</li>
+                    <li><b>duration: </b>미디어 파일의 총 재생시간을 초 단위로 반환</li>
+                    <li><b>ended: </b>미디어 파일의 재생이 종료되었는지를 반환</li>
+                    <li><b>error: </b>미디어 파일의 오류 상태를 error.code의 값으로 반환</li>
+                    <li><b>loop: </b>반복 재생 여부의 지정/반환</li>
+                    <li><b>muted: </b>음 소거 여부의 지정/반환</li>
+                    <li><b>paused: </b>미디어 파일의 일시 정지 여부를 반환</li>
+                    <li><b>playbackRate: </b>현재 재생속도를 지정/반환</li>
+                    <li><b>preload: </b>이미지가 로드될 때 미디어 파일의 로드 여부를 지정/반환</li>
+                    <li><b>src: </b>미디어 요소의 현재 파일의 경로 지정/반환 </li>
+                    <li><b>volume: </b></li>
+                </ul>
+                
+            </ul>
+        </ul>
+    </body>
+</html>

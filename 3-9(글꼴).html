@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>3.4 글꼴</title>
+        <style>
+            h1 { font-variant: small-caps; color: white; background-color: blue; }
+            p em { font-size: 15pt; font-style: normal; font-weight: 700; font-family: 고딕체, 궁서체, 명조체; }
+            .style1 { font-style: oblique; font-size: larger; }
+            @font-face {
+                        font-family: 'Pretendard';
+                        src: url('../fonts/Pretendard-Regular.woff2') format('woff2');
+                        font-weight: 400;
+                        font-style: normal;
+                        }
+            .myfont {
+                        font-family: 'Pretendard', Georgia, sans-serif;
+                        font-size: 18pt;
+                        line-height: 150%;
+                        font-weight: 700;
+                        font-style: italic;
+                        }
+
+        </style>
+
+    </head>
+    <body>
+        <div style="background-color: burlywood;">
+            <ul>
+                <li>font-size(글자의 크기) 속성을 지정하지 않으면 보통 텍스트의 기본 크기는 16px(=1em)이다.</li>
+                <ul>
+                    <li>절대크기: (xx-small | x-small | small | medium | large | x-large | xx-large), (cm, mm, in, pt, pc(12pt), px)</li>
+                    <li>상대크기: (smaller | larger), (em, ex, %)</li>
+                </ul>
+                <li>font-style(글자의 스타일): normal | italic | oblique</li>
+                <li>font-vairant(작은 크기의 대문자로의 변환 여부): normal | small-caps *영어 알파벳을 작은 크기의 대문자로 표시</li>
+                <li>font-weight(글자의 굵기): normal(400) | bold(700) | bolder | lighter | 100 | 200 | 300 |...| 900; </li>
+                <li>font: 글자체, 굵기, 크기, 스타일 등을 한꺼번에 지정</li>
+                <ul>
+                    <li>[font-style | font-valiant | font-weight | font-size | / line-height ] font-family ;</li>
+                    <li>단, font-size값과 font-family 값은 반듯 사용해야 한다.</li>
+                    <li>각 속성의 값들은 순서 있게 나열되어야 하지만 font-style값, font-variant값, font-weight값은 순서를 바꿔도 무방하다.</li>
+                    <li>줄 간격을 지정하는 line-weight 속성의 값은 font-size값 뒤에 '/'를 붙여 입력한다.</li>
+                    <li>예 : font: italic bold 12px/30px Times, serif</li>
+                </ul>
+                <li>@font-face는 사용자 정의 글꼴(웹폰트)를 사용하기 위한 규칙으로 다음과 같은 형식으로 사용한다. </li>
+                <ul>
+                    <li>@font-face { font-family: 글꼴이름; src: url(글꼴 파일명); }</li>
+                    <li>사용 가능한 글꼴 종류 : TTF, OTF, WOFF </li>
+                    <li>예, @font-face {font-family: 'myfont'; src: url(myfont.otf); }  |  p {font-family:myfont; }</li>
+            </ul>
+        </div>
+        <hr>
+        <div style="background-color: azure;">
+            <h1>Cascading Stytle Sheets: font</h1>
+            <p>font 관련 속성을 사용하면 <em>폰트(서체), 글자 크기, 스타일, 굵기, 작은 대문자로 지정</em> 등과 같은 글자 자체의 모양을 지정할 수 있다. </p>
+            <p>속성의 종류: <strong class="style1">font-family, -size, -style, -weight, -variant</strong></p>
+            <p class="Pretendard">@font-face 규칙으로 사용자 폰트를 지정할 수 있고, font 속성을 사용하면 글꼴 속성을 일괄적으로 지정할 수 있다.</p>
+        </div>
+    </body>
+</html>

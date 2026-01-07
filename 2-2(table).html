@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> 2.5 테이블 표현</title>
+    </head>
+    <body>
+        <div style="background-color: rgb(251, 242, 229);">
+            <ol type="a">
+                <li>&lt;caption&gt; 요소는 테이블 상단에 표 전체에 해당하는 제목을 표시할 때 사용하며 테이블의 레이아웃에는 아무 영향을 미치지 않는다. 이 caption 요소는 반드시 &lt;table&gt; 시작태그 바로 다음에 위치해야 한다.. 즉 table과 caption 시작태그 사이에는 다른 어떤 요소도 위치할 수 없다. 만약 tr이나 td요소의 내부에 사용되면 caption 요소는 무시된다.</li>
+                <li> 테이블의 인접한 열과 행을 합쳐져 하나의 셀로 표현할 수 있다. rowspan 속성과 colspan 속성이 그것이다. 이 두 요소는 th 와 td 요소 내에서만 사용된다.</li>
+                <li>HTML 테이블에서 행 단위의 콘텐츠를 헤더(header), 몸체(body), 푸터(footer) 부분으로 구분하여 그룹핑하기 위해서 각각 thead, tbody, tfoot 요소를 사용한다. 이 요소들의 사용은 테이블의 레이아웃에는 아무런 영향도 주지 않는다. </li>
+                <ul>
+                    <li>thead 요소는 table 요소 내에서 caption과 colgroup 요소의 뒤, 그리고 tbody, tfoot, tr 요소의 앞에 위치하며, thead, tbody, tfoot 요소의 순서대로 사용한다.</li>
+                </ul>
+                <li>table 콘텐츠의 그룹핑을 활용하면, 예를 들어 웹 브라우저가 테이블을 스크롤할 때 헤더 콘텐츠 부분이나 푸터 콘텐츠 부분은 그대로 두고 테이블의 몸체 부분만 스크롤시킬 수도 있고, 또한 여러 장으로 구성된 긴 테이블을 프린터로 출력할 때 각 출력 페이지마다 위쪽과 아래쪽에 헤더와 푸터가 출력되도록 할 수 있다.</li>
+            </ol>
+        </div>
+    </body>
+</html>

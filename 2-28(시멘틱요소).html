@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>2.7 시멘틱(sementic) 요소</title>
+        <style>
+            ruby {
+  ruby-position: under;   /* 기본값: 위(over) */
+}
+
+        </style>
+    </head>
+    <body>
+        <div style="background-color: thistle;" margin="auto" font-size="8px">
+            <h3>문서의 구조화를 위한 시멘틱 요소</h3>
+            <ol type="I" start="0" reversed>
+                <li>기존 HTML에서 사용되던 div, h1, p 등의 요소는 문서의 구조나 요소 내용(콘텐츠)에 대한 의미를 명확히 전달하려는 목적 보다는 문서를 어떻게 표현할 것인가에 중점을 두었다.</li>
+                <li>HTML5에서는 HTML 문서의 구조를 표현하기 위해 header, nav, section, article, aside, footer 요소가 추가되었다. 이러한 요소들은 문서 구조화 관점에서 이들 요소에 포함된 다른 요소들의 용도와 성격을 정의하기 위해서 사용되므로 웹 브라우저의 화면상으로는 아무 표시도 되지 않는다. <br> 따라서 화면에서의 위치와 색상 등 외양을 지정하기 위해서는 개발자가 직접 CSS 스타일을 사용해서 지정해야 한다.</li>
+                <ul>
+                    <li>머리말과 꼬리말을 담는 header와 footer 요소</li>
+                    <ol type="i">
+                        <li>header와 footer요소는 통상적으로 각 문서의 하단에 위치하는 것이 이상적이기는 하지만, 문서의 어느 위치에 있어도 무관하다. </li>
+                        <li>한편, header와 footer 요소는 section 요소나 article 요소 내에서도 사용될 수 있는데, 이와 같이 내용 중간에 사용되면 머리글이나 바닥글 역할을 한다.</li>
+                        <li>한편, header와 footer 요소는 section, header, footer 요소를 포함할 수 없다.</li>
+                    </ol>
+                    <li>메뉴와 보조 콘텐츠를 담는 nav와 aside 요소 </li>
+                    <ol type="a">
+                        <li>nav 요소는 내비게이션 영역으로, 주로 웹 페이지 전체에 적용되는 상단의 메뉴를 표시하기 위한 하이퍼링크들을 모아 놓은 특별한 곳이다. </li>
+                        <li>aside 요소는 주요 콘텐츠 이외에 남아 있는 콘텐츠나 참고가 되는 콘텐츠 등을 나타낼 때 사용하며, <br>본분과는 직접적인 관련이 없지만 링크나 관련 정보를 표현하기 때문에 주로 웹 페이지의 왼쪽이나 오른쪽에 위치한다.</li>
+                    </ol>
+                    <li>내용 영역과 개별 콘텐츠를 표현하는 section과 article 요소</li>
+                    <ul>
+                        <li>section 요소는 문서의 장 또는 절과 같은 역할을 하면서 하나의 주제로 구성된 문서의 영역을 나타낸다.</li>
+                        <li>하나의 section 요소는 하나의 주제만 가져야 하므로, 하나의 section 요소 안에서는 제목을 표현하는 오직 하나의 헤딩 요소(h1~h6)만 사용해야 한다.</li>
+                        <li>하나의 주제 안에 다른 세부 주제가 존재하는 경우에는 section 요소를 중첩해서 사용한다. <br> 만약 하나의 section 요소 안에 헤딩 요소가 2개 이상 사용되는 경우는 헤딩 요소의 레벨에 따라 묵시적으로 결정된다. 하나의 section 요소 안에서 같은 레벨의 헤딩 요소가 사용되면 하나의 section 요소가 같은 레벨의 2개의 section 요소로 취급되며, 하나의 section 요소 안에서 서로 다른 레벨ㄹ의 요소가 사용된 경우네는 section 요소가 중첩해서 사용된 형태로 해석한다.</li>
+                        <li>article 요소는 뉴스 기사 또는 블로그의 포스트와 같이 독릷적으로 분배 및 재사용이 가능한 개별 콘텐츠를 나타낼 때 주로 사용된다. section 요소와 분리하여 개별적으로 사용 가능하므로 article 요소 안에 section 요소 또는 article 요소를 포함할 수 있다.</li>
+                    </ul>
+                    <li></li>
+                </ul>
+                
+            </ol>
+        </div>
+        <hr>
+        <div style="background-color: turquoise;">
+            <h3>시멘틱 블록 요소</h3>
+            <ol>
+                <li>주요 콘텐츠 블록을 지정하는 main 요소</li>
+                <ul>
+                    <li>main 요소는 문서 body 영역의 주요 콘텐츠 블록을 지정할 때 사용한다. 따라서 사이드바, 내비게이션 링크, 저작권 정보, 사이트 로고, 검색 폼과 같이 문서 전체에서 반복적으로 사용되는 콘텐츠는 포함할 수 없다.</li>
+                    <li>main 요소 안의 콘텐츠 블록은 문서에서 유일한 부분이므로 main 요소는 문서에서 오직 한 번만 사용되며, 문서의 전체적인 아웃라인에는 아무런 영향을 주지 않는다.</li>
+                    <li>한편, main 요소는 article, aside, footer, header, nav 요소의 하위 요소로 사용될 수 없다.</li>
+                </ul>
+                <li>삽입 그림을 블록화하는 figure 요소</li>
+                <ul>
+                    <li>figure 요소는 본문에 삽입된 다이어그램, 사진, 소스코드, 동영상 등과 같은 독립적인 콘텐츠를 블록화할 때 사용한다. <br>figure 요소의 콘텐츠는 주요 콘텐츠와 관련되어 있지만, 요소의 위치는 주요 콘텐츠와 독립적이기 때문에 요소가 삭제되더라도 문서의 흐름에는 아무런 영향을 주지 않는다.</li>
+                    <li>figcaption 요소는 figure 요소에 대한 캡션(제목)을 표시하는 것으로, figure 요소 바로 다음이나 맨 마지막에 위치해야 한다. </li>
+                </ul>
+                <li>세부정보를 선택적으로 표시하는 detais 요소</li>
+                <ul>
+                    <li>detail 요소는 사용자의 요구에 따라 추가적인 세부정보를 보여 주거나 숨기는 형태의 상호작용을 지원하는 요소로서, 요소 안에 포함되는 세부정보는 어떤 종류의 콘텐츠도 가능하다. <br>사용자가 핸들(&#9654;)을 클릭하여 세부정보를 표시하거나 감출 수 있으며, open 속성은 세부 정보가 사용자에게 보여지도록 지정할 때 사용한다.</li>
+                    <li>summary 요소는 details의 하위 요소로서 세부정보에 대한 캡션을 지정할 때 사용하며, 사용자는 캡션을 클릭해서 세부정보의 표시 여부를 선택할 수 있다. 만약 summary 요소가 생략되면 '세부정보'라는 제목이 기본적으로 표시된다.</li>
+
+                </ul>
+            </ol>
+        </div>
+        <hr>
+        <div style="background-color: rgb(240, 240, 208);">
+            <h3>시멘틱 인라인 요소</h3>
+            <ol>
+                <li>시간/날짜를 지정하는 time 요소</li>
+                <ul>
+                    <li>time 요소는 시간이나 날짜 표현에 의미를 부여(semantic)할 때 사용한다.<br>datetime 속성은 시스템이 인식할 수 있도록 정확한 시간이나 날짜를 지정할 때 사용한다.</li>
+                </ul>
+                <li>주어진 값이나 비율을 나타내는 meter 요소</li>
+                <ul>
+                    <li>meter 요소는 일정 범위 안의 측정값이나 분포 비율 등을 나타낼 때 사용된다. <br> 현재 디스크 사용량이나 성적 비율 등과 같이 일정 시점에서 주어진 양을 나타내브로 측정기(gauge)라고도 한다.</li>
+                    <li>meter 요소의 속성으로는 value, min/max, low/high, optimum(최적값)이 있다. </li>
+                </ul>
+                <li>작업의 진행율을 나타내는 pregress 요소</li>
+                <ul>
+                    <li>progress 요소는 파일의 복사나 다운로드와 같이 어떠한 작업의 현재 진행 정도를 나타낼 때 사용한다.</li>
+                    <li>정적인 값을 표시하는 meter 요소와 달리 progress는 점진적으로 변하는 양을 나타내므로 반드시 자바스크립트와 연동해서 현재 진행 중인 상태의 값을 지속적으로 업데이트시켜 주어야 한다.</li>
+                    <li>progress 소욧이 속성으로는 value, max가 있다.</li>
+                </ul>
+                <li>루비 주석을 지정하는 ruby 요소</li>
+                <li>줄바꿈의 허용 위치를 지정하는 wbr 요소</li>
+            </ol>
+        </div>
+        <hr>
+
+        <div style="background-color: thistle;">
+            <p>figure 요소는 본문에 삽입된 그림, 다이어그램, 사진, 소스 코드, 동영상 등과 같은 독립적인 콘텐츠를 블록화할 때 사용</p>
+            <figure>
+                <img src="image/20251130_122130.jpg" alt="Autumn Tree in the park" width="300", height="200">
+                <figcaption>그림 1. 망포동 공원의 가을 능수버들</figcaption>
+            </figure>
+        </div>        
+    <hr>
+        <div style="background-color: sienna;">
+            <details>
+                <summary>HTML</summary>
+                <p>HTML5 의 등장으로 CSS3, 자바스크립트 API를 통한 기능의 확장과 결합을 통해 기존의 HTML 이상의 의미를 부여하게 되었고 기존의 Active-X 와 같은 플러그인인 외부 기술에 의존했던 것을 걷어냄으로서 웹표준, 웹접근성을 한층 높여놓고 있습니다.
+    그리고 국내에서도 최근에 정부나 대기업에서도 액티브엑스의 과도한 사용을 자제하고 웹 표준을 권장하는 움직임을 보이고 있습니다.<br>
+    특히 은행에서는 액티브엑스의 설치 없이 다른 웹브라우저에서도 인터넷 금융 서비스를 사용할 수 있는 이른바 "오픈뱅킹"을 적극적으로 도입하는 추세입니다.<br>
+    새로운 웹 표준 문서 규격인 "HTML5"가 액티브엑스의 문제점을 극복할 수 있는 수단이기도 하며 HTML5 규격으로 개발된 웹사이트는 각기 다른 웹브라우저나 운영체제를 사용하더라도 동일하게 웹페이지를 표시할 수 있으며, 액티브엑스와 같은 플러그인의 설치 없이도 자체적으로 음악이나 동영상의 재생이 가능하도록 설계,제작할 수 있는 것입니다.<br>
+    출처: https://webclub.tistory.com/491 [Web Club:티스토리] </p>
+    <p>API(Application Programing Interface): 다음의 사항들은 새롭게 사용할 수 있도록 고안된 API 입니다.
+    <pre>
+        - Video/Audio API : Video, Audio Element 와 함께 Video, Audio 를 재생하는데 사용수 있다.
+        - Offline Web Application : 말 그대로 Offline 을 지원하는 API 이다.
+        - Web Application 이 특정 프로토콜 또는 Media Type 을 등록할 수 있는 API
+        - 새로운 Grobal Attribute 인 "Contenteditable" Attribute 와 함께 사용하는 편집 API
+        - "draggable" Attribute 와 함께 사용하는 Drag & Drop API
+        - Navigation 시 사용하는 History 정보를 노출하는 API
+        </pre>
+        출처: https://webclub.tistory.com/491 [Web Club:티스토리]</p>
+        </div>
+        <hr>
+        <div style="background-color: papayawhip;">
+            <ul> 
+            <li>주어진 값이나 비율을 나타내는 meter 요소</li>
+            <p>디스크 사용율:  <meter max=100 value=70></meter>(1TB 기준)</p>
+            <p>영화 예매율: <meter min=0 max=100 value=65>Booking rate</meter></p>
+            <p>지방선거 투표율: <meter value=0.859 title="오후 3시 현재 투표율"></meter></p>
+            <hr>
+            <li>점진적으로 변하는 양을 나타내는 progress 요소</li>
+            파일 다운로드 상태: <progress value="25" max="100"></progress>
+            <hr>
+            <li>루비 주석을 지정하는 ruby 요소</li>
+            <ruby>대한민국<rt>Republic Of Korea</rt></ruby><br>
+            <ruby>깊은골 이씨네<rt>전주이씨무산군파16세손</rt></ruby>
+            <p><small>rt 요소는 루비 주석의 내용을 정의하며, 주석의 위·아래 위치는 CSS의 ruby-position 속성으로 결정된다.</small></p>
+            <hr>
+            <li>줄바꿈의 허용 위치를 지정하는 wbr 요소</li>
+            <p><small>HTML5라고 불리는 개념은 <wbr>단순히 웹 문서를 작성할 때 사용되는 마크업 랭귀지(HTML)의 문법적(syntactic) 버전뿐만 아니라 <wbr>새로운 DOM API 스펙을 포함하는 것이다. <wbr>문법면에서는 이전에 비해 상당히 간결하고 명확해졌다. <wbr>XHTML에 있던 XML 문법도 모두 제거되어 HTML 4.01의 방식으로 돌아갔다. <wbr>또한 이전에는 JavaScript를 사용해서 엄청나게 긴 코드를 써서 간접적으로 구현해야 했던 기능들이 <wbr>정식 엘리먼트로 편입됨으로써(예를 들어 &lt;video&gt;) <wbr>간단하게 구현해낼 수 있게 되었고, <wbr>불필요하게 길게 적어야 했던 이전 버전에서 꼭 필요한 부분만 남기도록 바뀌는 등 여러 가지 개선점이 생겼다. <wbr>API면에서, HTML5에서는 비디오 및 오디오와 같은 미디어 엘리먼트에 대한 API를 포함해 오프라인 웹 앱 구현, 문서 편집 등과 같은 <wbr>다양한 기능에 대한 API가 추가되었으며, WHATWG에 의해 Geolocation, Web SQL, File API, Audio API등이 “Living standard”로 권고되고 있다.(HTML5에서의 변화(W3C) WHATWG 스펙) 이를 통해 <wbr>이전에는 플래시, 실버라이트 등의 외부 플러그인을 통해서만 지원할 수 있던 클라이언트 사이드에서의 사용자 인터페이스를 위한 기능들의 상당수를 <wbr>브라우저 자체의 기능을 이용해 구현할 수 있게 되었다. <wbr>이런 API들은 사실상의 브라우저 표준 스크립트 언어인 JavaScript[3]를 통해 이용할 수 있다. <wbr>이 때문에 HTML5는 마크업 언어라고만 보기는 더 이상 힘들어졌다. <wbr>단, HTML5 그 자체만으로 모든 것이 된다는 오해는 삼가자. HTML5 그 자체가 제공하는 것은 문서 구조와 API이고, 이걸 API와 연결시켜 실제 동작을 구현하는 것은 JavaScript라는 언어로, 이 둘은 엄연히 별개의 것이다. HTML5와 JavaScript가 서로 연결되어 돌아가는 개념이지, HTML5 안에 JavaScript가 포함되는 것이 절대로 아니다. <wbr>단적으로, JavaScript는 ECMAScript라는 표준안이 따로 나오는 별도의 프로그래밍 언어이다. <wbr>Internet Explorer는 9부터 일부 태그를 지원하기 시작했고, 10이후 거의 대부분 지원한다. 8 이하를 지원하려면 html5shiv.js[4]라는 JavaScript를 이용하면 된다. 단 이 경우 JavaScript를 사용하기에 페이지 렌더링 속도가 느려진다는 단점이 있다. 그리고 위의 브라우저 API를 이용하는 기능들은 사용이 불가능하다. <wbr>이 JavaScript가 대체하는 것은 HTML5의 마크업뿐이기 때문이다. 2022년 현재는 IE 10 이하 버전은 모두 지원이 종료되었으므로 굳이 이 자바스크립트를 쓸 필요가 없다. <wbr>W3C의 HTML5와 WHATWG의 HTML Living Standard는 꼭 발표 시기에 따른 차이점만 있는 것은 아니고, 각 그룹의 논의 결과에 따라 한쪽에서만 표준으로 채택되기도 했다. 아직까지 비교적 사소한 부분에 한하고 있으나 언제 또 큰 차이가 발생할지 모를 일이다. <wbr>따라서 두 그룹은 표준을 WHATWG의 HTML Living Standard로 단일화시켰다.</small></p>
+            </ul>
+        </div>
+        <hr>
+    </body>
+</html>

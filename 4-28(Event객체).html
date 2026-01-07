@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>
+        이벤트 객체
+    </title>
+</head>
+<body onmousemove="event_info(event)">
+    <img src="image/1.png" width="350">
+    <div id="info"></div>
+<script>
+    function event_info(e) {
+        let myDiv = document.getElementById("info");
+        let msg = "이벤트 타입: " + e.type + "<br>"
+            + "이벤트 발생 요소(target): " + e.target + "<br>"
+            + "(스크린 기준) 커서 위치 *x, y): " + e.screenX + ", " + e.screenY + "<br>"
+            + "(브라우저의 문서 출력 영역 기준) 커서 위치(x, y): "
+                            + e.clientX + ", " + e.clientY + "<br>"
+            + "(타킷 요소 기준) 커서 위치 (x,y): " + e.offsetX + ", " + e.offsetY + "<br>"
+            + "클릭한 버튼: " + e.button;
+        myDiv.innerHTML = msg;
+    }
+</script>
+        <p>이벤트 리스너를 작성하는 다른 방법으로서 W3C의 표준 방법은 DOM 객체의 addEventListener() 메서드를 사용하는 방법이다. </p>
+        <p>또 다른 방법으로 이벤트 리스너의 이름을 DOM 객체의 속성으로 사용해서 이벤트를 처리할 수도 있다. </p>
+        <p>한편, 이벤트 객체가 담고 있는 정보는 이벤트의 종류에 따라 달라진다. 만약 키보드 조작과 관련된 이벤트 객체에서는 눌러진 키의 이름을 나타내는 code 속성, 눌러진 키의 문자열을 지정하는 key 속성, 그리고 Alt, Shift, Ctrl 키와 함께 눌러진 경우를 판단하기 위한 altKey, shiftKey, ctrlKey 속성이 제공된다. </p>
+    <hr>
+    <h3>자바스크립트의 주요 이벤트</h3>
+    <ul style="font-size: smaller;">
+<hr style="border:dotted, 1px, blue">
+        <li><p>윈도우 <b>load: </b>웹 브라우저에서 문서나 이미지의 로딩이 완료되는 순간</p></li>
+        <li><p>윈도우 <b>unload: </b>웹 브라우저에서 문서를 닫을 때 발생</p></li>
+<hr style="border:dotted, 1px, blue">
+        <li><p>포커스 <b>focus: </b>윈도우, 폼 등의 객체가 포커스를 가질 때 발생</p></li>
+        <li><p>포커스 <b>blur: </b>객체(요소)가 포커스를 잃을 때 발생</p></li>
+<hr style="border:dotted, 1px, blue">
+        <li><p>폼 <b>change: </b>input, select 요소 등의 값이 변경되었을 때 발생</p></li>
+        <li><p>폼 <b>select: </b>입력된 텍스트를 사용자가 선택했을 때 발생</p></li>
+        <li><p>폼 <b>submit: </b>submit 버튼을 눌러 폼을 전송했을 때 발생</p></li>
+        <li><p>폼 <b>reset: </b>reset 버튼으로 초기화시켰을 때</p></li>
+<hr style="border:dotted, 1px, blue">
+        <li><p>키보드 <b>keydown: </b>키보드의 아무 키나 누르는 순간</p></li>
+        <li><p>키보드 <b>keypress: </b>키보드의 키를 눌렀다 놓는 순간</p></li>
+        <li><p>키보드 <b>keyup: </b>누른 키를 놓는 순간</p></li>
+<hr style="border:dotted, 1px, blue">
+        <li><p>마우스 <b>click: </b>마우스를 클릭하는 순간</p></li>
+        <li><p>마우스 <b>dbclick: </b>마우스를 더블클릭하는 순간</p></li>
+        <li><p>마우스 <b>mousedown: </b>마우스 버튼을 누르는 순간 </p></li>
+        <li><p>마우스 <b>mouseup: </b>눌러진 마우스 버튼을 놓는 순간 발생</p></li>
+        <li><p>마우스 <b>mousemove: </b>마우스가 객체 위에서 움직이는 동안 발생</p></li>
+        <li><p>마우스 <b>mouseover: </b>마우스 커서가 객체 영역 안으로 들어가는 순간</p></li>
+        <li><p>마우스 <b>mouseout: </b>마우스 커서가 객체 영역 밖으로 벗어나는 순간</p></li>
+    </ul>
+</body>
+</html>

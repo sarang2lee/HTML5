@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>2-4 하이퍼링크</title>
+    </head>
+    <body>
+        <p>
+            하이퍼링크를 삽입할 때는 a 요소(anchor)를 사용하며 주요 속성은 href, target, dopwnload 등이다. 모든 웹 브라우저에서 방문하지 않은(unvisited) 링크는 파란색, 방문한(visited) 링크는 보라색, 활성화된(active) 링크는 빨간색이다. 모든 하이퍼링크는 밑줄이 그어져 있다. 하이퍼링크가 active 상태란, 사용자가 링크를 “누르고 있는 순간”의 상태를 말합니다.
+            <pre>
+        HTML/CSS에서 링크(<a>)는 보통 다음 상태를 가집니다.
+
+            상태	의미
+            :link	아직 방문하지 않은 링크
+            :visited	이미 방문한 링크
+            :hover	마우스를 링크 위에 올려둔 상태
+            :active	마우스로 누르고 있는 순간
+            :focus	키보드(Tab 등)로 포커스가 간 상태
+            </pre>
+        </p>
+        <div style="background-color: blanchedalmond;">
+            <p>a 요소에서는 href 속성을 사용해서 이동할 위치/경로, 즉 링크를 통해 이동할 목적지를 지정해야 한다. 그리고 요소의 내용 부분에는 링크를 걸어 줄 내용물로 텍스트나 이미지를 위치시킨다. 그러면 사용자가 웹 브라우저 상에서 해당 내용물 위에 마우스 커서를 올리면 커서의 모양이 손 모양으로 바뀌고 클릭을 수행할 수 있다</p>
+            <p>
+                target 속성은 각 링크가 클릭되었을 때 링크로 연결된 문서가 어디에서 열리는지 지정한다. 속성값에는 _blank, _self, _top, _parent, 창이름 이 있다. 
+            </p>
+            <p>
+                download 속성은 링크를 클릭하였을 때 a 요소의 href 속성에서 지정한 파일을 별도의 웹 브라우저에서 열지 않고 직접 다운로드할 수 있다. 
+            </p>
+            <a href="http://somafm.com" target="_blank">잔잔한 음악 상시 방송 전문사이트</a><br><br>
+            <a href="http://cs.knou.ac.kr" target="_blank">방송대 컴퓨터학과(새로운 창)</a><br><br>
+            <a href="보고서.hwp" download><img src="image/20251211_134817.jpg" width="100"></a> 클릭!
+        </div>
+    </body> 
+</html>

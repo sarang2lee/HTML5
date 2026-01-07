@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            텍스트 그리기
+        </title>
+    </head>
+    <body>
+        <!-- (1) 캔버스 영역 지정 -->
+    <canvas id="myCanvas" width="450" height="400"
+        style="background-color: lightgreen;">
+    </canvas> 
+
+    <script>
+            // (2) 캔버스 객체와 컨텍스트 객체 생성
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+            // 캔버스 속성 설정
+            canvas.width=700; canvas.height=500;
+            canvas.style.backgroundColor="lightgray";
+
+        ctx.font = "40pt 궁서체";
+        ctx.strokeStyle = "black"
+        ctx.strokeText("HTML5 Canvas default", 60, 70);
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top'
+        ctx.fillStyle= "blue";
+        ctx.fillText("HTML5 Canvas left top", 60, 70);
+
+        ctx.font = '45pt arial';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.strokeStyle = "orange";
+        ctx.strokeText("HTML5 Canvas right middle", 430, 140);
+    </script>
+    <ul>
+    <p style="font-size: smaller;">캔버스에서 텍스트는 쓰는 것이 아니라 그리는 것이다. 즉, 캔버스에서 텍스트는 비트맵을 이용해서 그리기 때문에 일반편집기나 워드프로세서에서처럼 텍스트만 지우거나 조작하는 등의 작업은 불가능하다.</p>
+    <p style="font-size: smaller;">텍스트 그리기 메서드는 다음과 같다.</p>
+    <li style="font-size: smaller; color:coral;"><b>strokeText(text, x, y[, maxWidth]):</b>지정된 위치(x, y)를 기준으로 테두리만 있는 텍스트를 그림</li>
+    <li style="font-size: smaller; color:coral;"><b>fillText(x, y[, maxWidth]):</b>지정된 위치(x, y)를 기준으로 색이 채워진 텍스트를 그림</li>
+    <li style="font-size: smaller; color:coral;"><b>변수=ctx.measureText(text) | 변수.width:</b>현재 글꼴에서 주어진 텍스트의 폭을 반환</li>
+    <p style="font-size: smaller;">strokeText()와 fillText() 메서드에서 인자 x와 y는 텍스트를 그리는 기준점을 나타내는 것으로 이 기준점에 텍스트의 최대 너비를 지정하는 것으로 선택적으로 사용되며, maxWidth가 지정된 경우에는 maxWidth의 크기에 맞게 조정해서 텍스트를 그린다.</p>
+    <p style="font-size: smaller;">텍스트 그리기 속성은 다음과 같다.</p>
+    <li style="font-size: smaller; color:coral;"><b>font:</b>글자 스타일, 글자 크기, 글자체를 지정<smaller>기본값: "10px sans-sefif"</smaller></li>
+    <li style="font-size: smaller; color:coral;"><b>textAlign:</b>수평 방향의 정렬 방식을 지정 <smaller>값 -> left, right, center, start(기본값), end</smaller></li>
+    <li style="font-size: smaller; color:coral;"><b>textBaseline:</b>텍스트의 수직 방향의 기준선 지정 <smaller>값 -> top/bottom, hanging/alphabetic(기본값), middle, ideographic</smaller></li>
+
+</ul>
+    </body>    
+</html>

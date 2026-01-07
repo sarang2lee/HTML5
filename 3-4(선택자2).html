@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>3-4(가상선택자)</title>
+
+        <style>
+            h3 { background-color: cornsilk; color:chocolate;}
+
+            p {font-size: 14pt;}
+            a:link {color: red;}
+            a:visited {color: black;}
+            a:hover {font-size: 20pt;}
+            a:active {background-color: yellow;}
+
+            input [type="text"]:focus {color: red; font-style: italic;}
+            input [type="text"]:enabled {background-color: yellow;}
+            input:disabled { background-color: black;}
+            input:checked {width: 25px; height: 25px;}
+            input:not([type="text"]) {color: white;}
+
+            body {font-size: 15pt; text-align: center;}
+            tr:nth-child(odd) {background-color: #e9adad;}
+            tr:nth-child(2n+2) {background-color: lightcyan;}
+            td:nth-last-child(1) {color: red; font-weight: bold;}
+            td:nth-of-type(3) {color: blue;}
+            td:first-of-type {color: green; font-weight: bold;}
+            tr:nth-child(1) {background-color: lime; font-weight: bold;}
+
+            p {font-size: 16pt; line-height: 150%;}
+            p.line::first-line {color: blue; font-weight: bold; font-style: italic;}
+            p.line::first-letter {color: red;font-size: 200%;}
+            p.note::before {content: "주의사항"; border: 2px solid red; font-weight: bold;}
+            p.note::after {content: " - 이상 끝 -"; background-color: black; color: white; font-weight: bold;}
+        </style>
+    </head>
+    <body>
+        <div style="background-color: azure;">
+            <p>가상 선택자(pseudo-selector)는 기본적인 선택자를 활용하여 표현할 수 없는 정보를 기반으로 요소를 선택할 수 있도록 한 것으로, 웹 문서상에는 존재하지 않지만 어떤 상황이 발생한 경우에만 적용할 수 있도록 임의로 선택자를 지정하여 사용하는 것이다. </p>
+            <p>가상 선택자는 가상 클래스와 가상 요소로 구분하여 사용된다. <br> 가상 클래스와 가상 요소는 가상 선택자 뒤에 각각 ':가상클래스'와 '::가상요소'를 붙여서 사용한다.</p>
+            <p>가상 선택자는 링크, 사용자 동작, 사용자 인터페이스 상태, 부정, 트리 구조 등을 표현하는 데 쓰이고 <br>가상 요소는 ::first-letter, ::first-line, ::before, ::after 4개로 모두 p 요소의 뒤에 붙여 사용하여 p 요소의 스타일을 풍부하게 한다.</p>
+        </div>
+        <hr>
+        <div>
+            <h3>가상 선택자의 사용(1)</h3>
+            <p><a href="http://www.knou.ac.kr">방송대</a></p>
+            <p><a href="http://cs.knou.ac.kr">컴퓨터과학과</a></p>
+            <p><a href=https://professor.knou.ac.kr/kylee/index.do">교수 홈페이지</a></p>
+        </div>
+        <hr>
+        <div>
+            <h3 style="background-color: cornsilk;">가상 선택자의 사용(2)</h3>
+            <form>
+                이름: <input type="text" value="홍길동"><br>
+                나이: <input type="number" value="59" disabled><br><br>
+                <input type="radio" checked value="male" name="gender">남자
+                <input type="radio" value="female" name="gender">여자<br><br>
+                <input type="checkbox" value="golf">골프
+                <input type="checkbox" value="tennis">테니스
+
+            </form>
+        </div>
+        <hr>
+        <div>
+            <h3>가상 선택자의 사용(3)</h3>
+            <table style="width: 100%;">
+                <tr><td>이름</td><td>중간</td><td>기말</td><td>평균</td>></tr>
+                <tr><td>홍길동</td><td>90</td><td>92</td><td>91</td>></tr>
+                <tr><td>이몽룡</td><td>88</td><td>96</td><td>92</td>></tr>
+                <tr><td>이수일</td><td>80</td><td>90</td><td>85</td>></tr>
+                <tr><td>성춘향</td><td>90</td><td>96</td><td>93</td>></tr>
+            </table>
+        </div>
+        <hr>
+        <div>
+            <h3>가상 선택자의 사용(4)</h3>
+            <p class="line">Love is patient, love is kind. It does not envy, it does not boast, it is not proud, It is not rude, it is not self-seeking, it is not easily angered, it keeps no record of wrong</p>
+            <p class="note">가상 요소 ::before는 내용의 앞(before), ::after는 내용의 뒤(after)에 생성된 내용을 삽입한다.</p>
+
+        </div>                
+    </body>
+</html>

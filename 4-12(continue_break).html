@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>
+        반복문(while, do while))
+    </title>
+</head>
+<body>
+<script>
+    let n, sum = 0;
+    for (n = 1 ; n < 1000; n++) {
+        if (n % 3 != 0) continue;
+        document.write("  < " + n + " >");
+        sum += n;
+        if (sum >= 10000) {
+            document.write(" 의 총합은 " + sum + " 입니다.");
+            break;
+        }
+    }
+    </script>
+
+</body>
+</html>

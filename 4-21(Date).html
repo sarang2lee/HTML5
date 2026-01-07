@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>
+        Date객체의 메서드 사용
+    </title>
+</head>
+<body>
+    <script>
+        let date = new Date();
+        document.write("<p> 현재 날짜와 시간 : ");
+        document.write("[ " + date.getFullYear() + "년 ");
+        document.write((date.getMonth() + 1) + "월 ");
+        document.write(date.getDate() + "일");
+        switch (date.getDay()) {
+            case 0 : document.write(" 일요일 "); break;
+            case 1 : document.write(" 월요일 "); break;
+            case 2 : document.write(" 화요일 "); break;
+            case 3 : document.write(" 수요일 "); break;
+            case 4 : document.write(" 목요일 "); break;
+            case 5 : document.write(" 금요일 "); break;
+            case 6 : document.write(" 토요일 "); break;
+        }
+
+        let hour = date.getHours();
+        if (hour >= 12) {
+            document.write("오후 ");
+            if (hour == 12 )
+                document.write(hour + "시 ");
+            else
+                document.write(hour - 12 + "시 ");
+        }
+
+        else {
+            document.write("오전 ");
+            document.write(date.getHours() + "시 ");
+        }
+        document.write(date.getMinutes() + "분 ");
+        documwnt.write(date.getSeconds() + "초 ");
+        document.write(" ]</p>");
+    </script>
+    <h3>Date 객체의 정보를 얻기 위한 메서드(get* ) 종류</h3>
+    <ul>
+        <li><b>getFullYear(): </b>4개의 술자로 된 연도 반환</li>
+        <li><b>getMonth(): </b><mark>0~11 사이의 숫자로 된 월 반환</mark></li>
+        <li><b>getDate(): </b>일 반환</li>
+        <li><b>getDay(): </b><mark>요일 반환<small>(0 = 일요일, 1 = 월요일, ... 6 = 토요일)</small></mark></li>
+        <li><b>getHours(): </b>시 반환(0~23시)</li>
+        <li><b>getMinutes(): </b>분 반환(0~59)</li>
+        <li><b>getSeconds: </b>초 반환(0~59)</li>
+        <li><b>getMilliseconds(): </b>밀리초 반환<small>(0~999)</small></li>
+        <li><b>getTime(): </b>70-1-1 00:00:00부터 현재까지 경과한 시간을 1/1000초 단위로 반환</li>
+    </ul>
+</body>
+</html>

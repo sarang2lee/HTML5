@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>
+        String 객체의 글꼴 및 문자열 처리 메서드
+    </title>
+</head>
+<body>
+<script>
+    document.write("<hr><p>글꼴 메서드<p>");
+
+    let str = new String("자바스크립트(Java Script) study in KNOU");
+
+    document.write("<p>str => " + str + "</p>");
+    document.write("[1]크게 big()  => " + str.big() + "<br>" );
+    document.write("[2]작게 small()  => " + str.small() + "<br>" );
+    document.write("[3]진하게 bold()  => " + str.bold() + "<br>" );
+    document.write("[4]이택릭 italics()  => " + str.italics() + "<br>" );
+    document.write("[5]취소선 strike()  => " + str.strike() + "<br>");
+    document.write("[6]아래첨자 sub()  => " + str.sub() + "<br>");
+    document.write("[7]위첨자 sup()  => " + str.sup() + "<br>");
+    document.write("[8]글자 색상 fontcolor('orange')  => " + str.fontcolor("orange") + "<br>");
+    document.write("[9]글자 크기 fontsize('5')  => " + str.fontsize(5) + "<br>");
+
+    document.write("<hr><h3>문자열 처리 관련 메서드</h3>");
+    str = "JavaScript Programming Study in KNOU"
+
+    document.write("<p>str => " + str + "</p>");
+    document.write("[1] str.toLowerCase() => " + str.toLowerCase() + "<br>");
+    document.write("[2] str.toUpperCase() => " + str.toUpperCase() + "<br>");
+    document.write("[3] str.charAt(5) => " + str.charAt(5) + "<br>");
+    document.write("[4] str.substring(4, 18) => " + str.substring(4, 18) + "<br>");
+    document.write("[5] str.slice(4, 18) => " + str.slice(4, 18) + "<br>");
+    document.write("[6] str.substr(4, 18) => " + str.substr(4, 18) + "<br>");
+    document.write("[7] str.indexOf('p') => " + str.indexOf("p") + "<br>");
+    document.write("[8] str.lastIndexOf('p') => " + str.lastIndexOf("p") + "<br>");
+    document.write("[9] str.concat(' !!!!') => " + str.concat(" !!!!") + "<br>");
+    document.write("[10] str.replace('JavaScript', 'JS') => " + str.replace('JavaScript', 'JS') + "<br>");
+    document.write("[11] str.split(' ') => " + str.split("") + "<br>"); // 공백을 콤마로 대체하여 문자열 분리
+        // 공백을 주지 않으면 모든 글자를 한 글자씩 콤마로 분리한다. 이때 공백은 포함하지 않는다.
+    document.write("[12] str.charCodeAt(4) => " + str.charCodeAt(4) + "<br>");
+    document.write("[13] String.fromCharCode(83) => " + String.fromCharCode(83) + "<br>");
+            // string이 아니라 String.fromCharCode가 83인 문자를 찾아서 화면에 표시해라.
+    document.write("[14] \' 공백 포함 문자열 \'.trim() => " + "'" + " 공백 포함 문자열 ".trim() + "'" +  "<br>");
+            // 앞뒤의 공백만 제거한다. 문장 안에 있는 공백은 그대로 유지한다.
+</script>
+<p>anchor: 목적지(여기가 땡땡 이라는 이름의 목적입니다)</p>
+<p>link: 목적지(anchor)로의 이동 목적를을 지정하고 클릭하면 목적지로 이동</p>
+</body>
+</html>

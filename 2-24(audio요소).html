@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>2-24(오디오를 재생하는 오디오 요소)</title>
+    </head>
+    <body>
+        <div style="background-color: antiquewhite;">
+            <ul>                
+                <li>HTML5에서는 오디오와 비디오이 재생을 위해 audio 요소와 video 요소가 추가되어 외부 플러그인의 설치 없이 멀티미디어를 쉽게 구현할 수 있게 되었다.</li>
+                <li>audio 요소의 속성으로는 autoplay, controls(재어버튼 표시 여부), loop, muted, preload(none, auto, metadata)를 이용한 웹 문서가 로딩될 때 오디오의 로딩 상태 지정, src가 있다.</li>
+                <li>autoplay, constrols, loop, muted 속성은 일반적으로 별도의 속성값을 지정하지 않고 사용하지만, 속성값을 지정해야 할 필요가 있을 때에는 'autoplay="autoplay"'와 같이 사용할 수 있다.</li>
+                <li>preload 속성은 웹 페이지가 열릴 때 오디오의 로딩 방식을 지정하는 것으로, 속성값 auto는 기본값으로 웹 페이지가 로드될 때 웹 브라우저가 바로 전체 오디오 파일을 자동으로 로드하는 것이며, matadata는 사용자가 재생시키기 전까지는 오디오의 메타정보만 로드하며, none는 사용자가 재생을 시작하지 전까지는 웹 브라우저가 오디오 파일을 미리 로드하지 않는 것을 의미한다. autoplay 속성이 지정되는 경우에는 preload 속성이 무시된다.</li>
+            </ul>
+        </div>
+        <hr>
+        <div style="background-color: bisque;">
+            오디오 재생: <br>
+            <audio src="music/sweet-life-luxury-chill-438146.mp3" controls autoplay loop muted>
+                <!-- 이 오디오 요소를 지원하지 않는 웹 브라우저를 위한 대체 텍스트/이미지 표시-->
+                 현재의 웹 브라우저는 audio 요소를 지원하지 않습니다.
+            </audio>
+            <hr>
+            여러 개의 오디오 파일을 제시하고 위에서부터 재생 가능한 파일 재생하기<br>
+            <audio controls autoplay muted>
+                <source src="music/sweet-life-luxury-chill-438146.ogg" type="audio/ogg">
+                <source src="music/sweet-life-luxury-chill-438146.wav" type="audio/wav">
+                <source src="music/sweet-life-luxury-chill-438146.mp3" type="audio/mpeg">
+                현재의 웹 브라우저는 audio 요소를 지원하지 않습니다. 
+            </audio>
+        </div>
+        <hr>
+    </body>
+</html>

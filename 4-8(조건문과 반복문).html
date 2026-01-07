@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>
+        조건문
+    </title>
+</head>
+<body>
+<script>
+    let mid, fin, score;
+    mid = parseInt(prompt("중간 점수(0~50)?", "0"));
+    fin = parseInt(prompt("기말 점수(0~50)?", "0"));
+    score = mid + fin;
+
+    document.write("입력한 중간점수는 " + mid + "점 이고, 기말점수는 " + fin + "점 입니다. 합계는 " + score + "점 입니다." );
+
+    if (mid > fin) {    // if-else문
+        document.write("중간 점수가 " + (mid - fin) + "점 더 좋습니다.<br>");}
+    else {
+        document.write("기말 점수가 " + (fin - mid) + "점 더 좋습니다.<br>");
+    }
+
+    if (score >= 90) // 다중 if-else문
+       document.write("학점은 A 입니다.");
+    else if (score >= 80)
+            document.write("학점은 B입니다. ");
+        else if(score >= 70)   
+            document.write("학점은 C입니다. ");
+                else if (score >= 60)
+                    document.write("학점은 D입니다. ");
+                        else
+                            document.write("학점은 F입니다.");
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>물리적 스타일 요소</title>
+    </head>
+    <body>
+        <h4>단순히 글자의 출력 모양을 지정하는 물리적 스타일 관련 요소</h4>
+        &lt;b&gt;: <b>글자를 진하게 표시</b><br>
+        &lt;i&gt;: <i>기울어진 형태(이탤릭체)로 표시</i><br>
+        &lt;s&gt;: <s>글자 가운데를 통과하는 줄(취소선)을 표시</s><br>
+        &lt;u&gt;:<u>글자 아래에 밑줄을 표시</u><br>
+        &lt;sup&gt;: 글자를 <sup>위첨자</sup>로 표시<br>
+        &lt;sub&gt;: 글자를 <sub>아래첨자</sub>로 표시<br>
+        &lt;small&gt;: 기본 글자의 크기보다 <small>작은 크기의 글자</small>로 표시됩니다<br> 
+        <hr>
+        <p>&lt;small&gt;의 “작아지는 비율”은 고정값이 아니라 브라우저가 정한 상대적 감소 규칙에 따른다.
+&lt;small&gt;은 레이아웃 태그가 아니라 의미 태그이다.
+
+그래서 실무에서는:
+<pre>
+❌ “작게 보이게 하려고 &lt;small&gt; 사용”
+⭕ “부가 정보이기 때문에 &lt;small&gt; 사용 + CSS로 크기 제어”
+</pre>
+가 올바른 접근입니다.
+</p>
+    </body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            scale() 메서드를 이용한 크기 변환(늘리기)
+        </title>
+    </head>
+    <body>
+        <!-- (1) 캔버스 영역 지정 -->
+    <canvas id="myCanvas" width="800" height="500"
+        style="background-color: rgb(210, 228, 210);">
+    </canvas> 
+
+    <script>
+            // (2) 캔버스 객체와 컨텍스트 객체 생성
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+            // 캔버스 속성 설정
+            canvas.width=1000; canvas.height=500;
+            canvas.style.backgroundColor="lightgray";
+        ctx.save();
+        ctx.lineWidth = 10;
+        ctx.strokeRect(20, 20, 100, 100);
+        ctx.scale(2.0, 0.5);               
+        ctx.strokeStyle = "red";
+        ctx.strokeRect(20, 20, 100, 100);   // (40, 10, 200, 50)과 동일한 효과
+        ctx.scale(0.25, 4.0);
+        ctx.strokeStyle = "blue";
+        ctx.strokeRect(20, 20, 100, 100);  // (10, 40, 50, 200)과 동일한 효과
+        ctx.restore();
+        
+        
+        ctx.lineWidth = 20;
+        ctx.translate(500, 300);
+        ctx.strokeRect(0, 0, 100, 100);
+        ctx.scale(-2.0, -0.5);               
+        ctx.strokeStyle = "red";
+        ctx.strokeRect(20, 20, 100, 100);   // (40, 10, 200, 50)과 동일한 효과
+        ctx.scale(-0.25, -4.0);
+        ctx.strokeStyle = "blue";
+        ctx.strokeRect(20, 20, 100, 100);  // (10, 40, 50, 200)과 동일한 효과
+    </script>
+    <ul>
+    <p style="font-size: small;">scale(x, y)는 좌표 공간을 수평 방향 또는 수직 방향으로 확대/축소하기 위한 메서드로, 이것ㄱ을 사용해서 그려지는 도형을 확대하거나 축소할 수 있다. </p>
+    <p style="font-size: small;">만약 scale(x, y)의 인자 x, y가 양수가 아닌 음수를 가지면 x축과 y축의 진행 방향이 달라진다. 인자 x가 음수이면 x축의 진행 방향이 반대(오른쪽->왼쪽)로 되어 배율만큼 확대/축소되고, 인자 y가 음수이면 y축의 진행 방향이 반대(아래쪽->위쪽)로 배율만큼 확대/축소된다./p>
+
+</ul>
+    </body>    
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            패턴 스타일 지정하기
+        </title>
+    </head>
+    <body>
+        <!-- (1) 캔버스 영역 지정 -->
+    <canvas id="myCanvas" width="450" height="400"
+        style="background-color: lightgreen;">
+    </canvas> 
+
+    <script>
+            // (2) 캔버스 객체와 컨텍스트 객체 생성
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+            // 캔버스 속성 설정
+            canvas.width=500; canvas.height=400;
+            canvas.style.backgroundColor="lightyellow";
+
+        let img = new Image();
+        img.src="image/pin.png";
+        img.onload = function () { // 이미지 로드가 완료될 때까지 기다렸다가 처리
+            ctx.beginPath();
+            let pattern = ctx.createPattern(img, "repeat");
+            ctx.fillStyle = pattern;
+            ctx.arc(200, 200, 120, 0, 2*Math.PI, false);
+            ctx.fill();
+            ctx.strokeStyle = pattern;
+            ctx.lineWidth = 100;
+            ctx.strokeRect(0, 0, 400, 400)
+        }
+    </script>
+    <p>이미지가 로드되기 전에 패턴을 생성하면 원하지 않은 결과를 만들 수 있다. 따라서 이를 피하고자 load 이벤트를 이용하여, 이미지 로드가 완료될 때까지 기다렸다가 이후의 처리 과정을 거치도록 해야 한다.</p>
+    </body>    
+</html>

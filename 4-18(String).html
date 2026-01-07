@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>
+        String 객체의 속성
+    </title>
+</head>
+<body>
+<script>
+    document.write("<h3>String 내장 객체의 속성과 메서드". anchor("top") + "</h3>");    // link를 #top로 했을 경우의 목적지
+    document.write("<p>(*1*) length 속성 알아보기".link("#list1") + "</p>");
+    document.write("<p>(*2*) 글꼴 메서드".link("#list2") + "</p>");
+    document.write("<p>(*3*) 위치이동 메서드".link("#list3") + "</p>");
+    document.write("<p>(*4*) 문자열처리 메서드".link("#list4") + "</p>");
+
+    for (i = 0; i < 5; i++) document.write("<br>"); // 빈 줄 40개 생성
+    document.write("<hr><h3>(*1*) length 속성".anchor("list1") + "</h3>");
+    document.write("[1] '자바스크립트' 길이 => ", "자바스크립트".length + "<br>");
+    document.write("[2] JavaScript' 길이 => ", "javaScript".length );
+    document.write("<p>맨 위로".link("#top") + "</p");
+
+    for (i = 0; i < 5; i++) document.write("<br>");    // 빈 줄 40개 생성
+    document.write("<hr><h3>(*2*) 글꼴 메서드".anchor("list2") + "</h3>");
+    document.write("<p>맨 위로".link("#top") + "</p>");
+
+    for (i = 0; i < 5; i++) document.write("<br>")     // 빈 줄 40개 생성
+    document.write("<hr><h3>(*3*) 위치 이동 메서드(방송대)".anchor("list3") + "</h3>");
+
+    document.write("<p>link 메서드(방송대)".link("http://www.knou.ac.kr") + "</p>");
+    document.write("<p>맨 위로".link("#top") + "</p>");
+
+    for (i = 0; i < 5; i ++) document.write("<br>");  // 빈 줄 40개 생성
+    document.write("<hr><h3>(*4*) 문자열 처리 메서드".anchor("list4") + "</h3>");
+    document.write("<p>맨 위로".link("#top") + "</p>");
+</script>
+<p>anchor: 목적지(여기가 땡땡 이라는 이름의 목적입니다)</p>
+<p>link: 목적지(anchor)로의 이동 목적를을 지정하고 클릭하면 목적지로 이동</p>
+</body>
+</html>

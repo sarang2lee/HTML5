@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            scale() 메서드를 이용한 크기 변환(늘리기)
+        </title>
+    </head>
+    <body>
+        <!-- (1) 캔버스 영역 지정 -->
+    <canvas id="myCanvas" width="800" height="500"
+        style="background-color: rgb(210, 228, 210);">
+    </canvas> 
+
+    <script>
+            // (2) 캔버스 객체와 컨텍스트 객체 생성
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+            // 캔버스 속성 설정
+            canvas.width=1000; canvas.height=500;
+            canvas.style.backgroundColor="lightgray";
+//transform()
+        ctx.save();
+        ctx.fillStyle = "green";
+        ctx.fillRect(10, 10, 100, 100);
+        ctx.transform(1.5, 0.5, 0, 0.5, 120, 0);
+        
+        ctx.fillStyle = "red";
+        ctx.fillRect(10, 10, 100, 100);
+        ctx.transform(1, 0, 0, 1, 0, 120);
+        
+        ctx.fillStyle = "blue";
+        ctx.fillRect(10, 10, 100, 100);
+        ctx.transform(1, 0, 0, 1, 0, 120);
+        
+        ctx.fillStyle = "orange";
+        ctx.fillRect(10, 10, 100, 100);
+
+
+//setTransform()
+        ctx.setTransform(1, 0, 0, 1, 300, 200); // 완전 초기화
+        // ctx.translate(300, 200);           // 화면 중앙으로 이동
+        ctx.fillStyle = "orange";
+        ctx.fillRect(10, 10, 100, 100);
+        ctx.transform(1.5, 0.5, 0, 0.5, 120, 0);
+
+        ctx.fillStyle = "green";
+        ctx.fillRect(10, 10, 100, 100);
+        ctx.transform(1.5, 0.5, 0, 0.5, 120, 0);
+        
+        ctx.fillStyle = "red";
+        ctx.fillRect(10, 10, 100, 100);
+        ctx.transform(1, 0, 0, 1, 0, 120);
+        
+        ctx.fillStyle = "blue";
+        ctx.fillRect(10, 10, 100, 100);
+        ctx.transform(1, 0, 0, 1, 0, 120);
+        
+        ctx.fillStyle = "orange";
+        ctx.fillRect(10, 10, 100, 100);
+        
+        ctx.restore();
+        
+    </script>
+    <ul style="font-size: smaller; color:brown">
+    <p style="font-size: small;">translate(), scale(), rotate()를 사용하지 않고 임의의 변환 행렬을 사용자가 직접 지정해서 변환을 수행햘 수 있다. transform()과 setTransform()이 바로 그것이다.</p>
+    <p style="font-size: small;">좌표(x, y)를 새로운 좌표(x', y')으로 변환하는 사용자 정의 행령의 6개 인자의 역할은 다음과 같다.</p>
+    <li>a: 수평 방향으로 확대/축소</li>
+    <li>b: 수평 방향으로 기울임</li>
+    <li>c: 수직방향으로 기울임</li>
+    <li>d: 수직 방향으로 확대/축소</li>
+    <li>e: 수평 방향으로 이동</li>
+    <li>f: 수직 방향으로 이동</li>
+    <p>결국</p>
+    <li><mark>a, d는 scale(a, d);</mark> 와 동일하게 수평으로는 a, 수직으로는 d 방향으로의 scale 확대/축소 변환 효과를 만들고,</li>
+    <li><mark>b, c는 수평과 수직 방향으로의 기울임, 즉 rotate(b, c);</mark> 회전 변환 효과를 만들어내며,</li>
+    <li><mark>e, f는 수평과 수직 방향으로의 이동, 즉 translate(e, f);</mark>와 동일한 이동 변환 효과를 만들어 낸다</li>
+    <p>transform() → 누적 변환을 발생시키기지만, setTransform() → 기존 변환을 전부 제거 후 새로 설정한다. <b>setTransform()은 초기화 기능을 수행</b>한다.</p>
+
+</ul>
+    </body>    
+</html>

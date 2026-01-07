@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            요소의 위치 이동
+        </title>
+        <style>
+            .block {width: 600px; height: 400px; margin: 30px; border: 5px solid skyblue;font-weight: bold; background-color: coral;}
+            #transNDiv {width: 200px; height: 300px; background-color: violet; transform: translate(50px, 70px);}
+            #transDiv {width: 300px; height: 80px; background-color: violet; transform: translate(50px, 70px);}
+        </style>
+    </head>
+    <body>
+        <div style="background-color: azure;">
+            <ul>
+                <li><p></p></li>
+            </ul>
+        </div>
+        <div class="block">
+            <div id="transNDiv">변환 transform 이전</div></div>
+
+        <div class="block">
+            <div id="transDiv">변환 transform후</div>
+        </div>
+        <ul style="font-size: smaller;">
+        <li><p>변형(transform)은 요소의 형태, 크기, 위치를 변경시키는 효과로 CSS에서는 2D 변형과 3D 변형을 지원하는 것이다.</p></li>
+        <li><p>CSS에서 요소의 위치이동(translate), 회전(rotate), 크기 변형(scale), 기울임(skew)을 통한 변형 연산을 수행하기 위해서는 transform 속성을 사용하며, 이 외의 변형과 관련해서는 transform-origin, transform-style, perspective-origin, backface-visibility 속성들을 사용할 수 있다</p></li>
+        <li><P>transform 속성은 요소에 변형을 가하기 위한 속성이다. <mark><b>transformL</b>none | <변환함수></mark></P></li>
+        <li><p>transform 속성의 값으로 사용되는 변형함수의 종류</p></li>
+        <ol>
+            <li>translate3d(x, y, z)</li>
+            <li>translate(x, y)</li>
+            <li>translateX(x)</li>
+            <li>translateY(y)</li>
+            <li>translateZ(z)</li>
+            <li>scale3d(x, y, z)</li>
+            <li>scale(x, y)</li>
+            <li>scaleX(x)</li>
+            <li>scaleY(y)</li>
+            <li>scaleZ(z)</li>
+            <li>rotate3d(x, y, z, angle)</li>
+            <li>rotate(angle)</li>
+            <li>rotateX(angle)</li>
+            <li>rotateY(angle)</li>
+            <li>rotateZ(angle)</li>
+            <li>skew(x-angle, y-angle)</li>
+            <li>skewX(angle)</li>
+            <li>skewY(angle)</li>
+            <li>matrix(n,n,n,n,n,n)</li>
+            <li>matrix3d(n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n</li>
+        </ol>
+        <li><p><b>요소의 위치 이동: </b>요소의 중앙점을 기준으로 좌표축을 따라 지정한 거리만큼 이동시키기 위해서는 translate 관련 변형 함수를 사용한다. 함수의 인자로서 움수를 지정하면 좌표축의 반대 방향으로 이동한다.</p></li>
+        <li><p><b>요소의 크기 변경: </b>요소를 확대/축소해서 크기를 변경하기 위해서 scale 관련 변형 함수를 사용한다. 이 함수는 요소의 중앙점을 기준으로 함수의 인자가 1보다 큰 값이면 요소 박스의 크기가 확대되고, 1보다 작으면 축소된다.</p></li>
+        <li><p><b>요소의 회전: </b>요소의 중앙점을 좌표축을 따라 지정한 각도만큼 회전하기 위해서는 rotate 관련 함수를 사용하여, 각도가 양수이면 시계방향으로 회전하고 음수이면 반시계방향으로 회전한다.</p></li>
+        <li><p><b>요소의 기울임: </b>요소의 중앙점을 기준으로 좌표축을 따라 지정한 각도만큼 기울여서 모양을 벼경하는 경우에는 skew 함수를 이용한다.</p></li>
+        <li><p><b>변환 행렬의 사용: </b>matrix() 함수는 모든 2차원 변형 함수를 하나로 합쳐서 일괄적으로 적용하기 위한 것으로, 다음과 같은 매개변수로 구성된다.<br><b>matrix</b><i>(scaleX(), skewX(), skewY(), translateX(), translateY()) <br>함수의 기본값은 (1,0,0,1,0,0)이며, 값을 입력할 때 각도나 픽셀과 같은 단어를 임력하지 않아도 scale 부분은 배수, skew 부분은 각도, translate 부분은 픽셀로 처리한다.</i></p></li>
+        <li><p><b>다중 변환:</b>transform 속성은 여러 개의 변형 함수를 속성값으로 가질 수 있으며, 이 경우에는 변형 함수들이 해당 요소에 순차적으로 적용된다. </p></li>
+        
+        </ul>
+
+    </body>
+</html>

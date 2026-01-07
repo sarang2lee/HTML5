@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>텍스트가 요소의 크기를 벗어나는 경우의 처리</title>
+        <style>
+            p { border: 1px solid black; width: 500px;}
+            p.t1 { color: hotpink; white-space: nowrap; overflow: hidden; text-overflow: clip;}
+            p.t2 { color: chocolate;white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+            p.w1 { color: rgb(60, 66, 66); word-wrap: normal;}
+            p.w2 { color: brown; word-wrap: break-word;}
+        </style>
+    </head>
+    <body>
+        <div style="background-color: azure; border-color: blanchedalmond;border-style: inset;">      
+            <h3>text-overflow 속성</h3>
+            <p class="t1">text-overflow 속성 clip은 기본값으로 텍스트가 잘려서 표시되지 않는 것이다. CSS는 웹 문서의 출력을 위한 외양을 지정하기 위해 웹 문서에 글꼴, 색상, 여백 등의 스타일을 기술하는 언어이다.</p>
+            <p class="t2">text-overflow 속성 ellipsis는 잘린 텍스트를 생략 기호("...")를 사욯해서 표시해기 때문에 그 다음 글자를 잘렸다는 것을 알 수 있다.</p>
+            <p class="w1">white-speace 속성은 요소 내의 공백문자의 처리 방식을 지정하는 것으로 속성값 nowrap은 줄바꿈을 하지 않는다는 것을 의미한다. </p>
+            <p class="w2">word-wrap 속성은 한 단어가 길어서 요소 폭을 넘을 때 분리해서 줄바꿈을 수행할지 여부를 지정한다. 속성값으로는 normal과 break-word가 있다. </p>
+        </div>
+  
+    </body>
+    </html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            드래그 앤 드롭 기본 형태
+        </title>
+        <style>
+            #div1, #div2 { float: left; width: 200px; height: 200px; 
+                            border: 1px solid; padding: 10px; margin: 5px; }
+            #div1 { background-color: lightyellow; }
+            #div2 { background-color: lightgreen; }
+        </style>
+
+        <script>
+            function dragstart(event) {
+                let img = new Image();
+                img.src = "image/1.png";
+                event.dataTransfer.setDragImage(img, 10, 10);
+                event.dataTransfer.setData("text", event.target.id);
+                event.dataTransfer.effectAllowed = "link"
+            }
+            function dragover(event) {  // dragover 이벤트 처리
+                event.preventDefault();
+                event.dataTransfer.dropEffect = "link";
+            }
+            function drop(event) {
+                event.preventDefault();
+                let data = event.dataTransfer.getData("text");
+                event.target.appendChild(document.getElementById(data));
+            }
+        </script>
+    </head>
+    <body>
+        <div id="div1">
+            <img id="img" src="image/koala.jpg" width="150" height="150"
+                draggable="true" 
+                ondragstart="dragstart(event)">
+        </div>
+        <div id="div2" 
+                ondrop="drop(event)" 
+                ondragover="dragover(event)">
+
+        </div>
+        <ul style="font-size: small;">
+            <p draggable="true">HTML5에서는 모든 객체를 드래그할 수 있다. 특정 요소를 드래그하려면 해당 요소에 드래그 속성을 지정해야 하는데, 이때 사용할 수 있는 전역 속성이 바로 draggable이다. <br>드래그를 지정하려면 속성값을 true로 지정하고, 드래그를 지정하지 않는 경우에는 false값을 사용한다.</p>
+            <p>드래그 속성이 일단 지정되면 마우스로 원하는 위치에 드래그되지만, 실제 데이터의 이동은 발생하지 않는다. 따라서 드래그 앤 드롭 기능을 완성하기 위해서는 draggable 속성 지정 이후에 관련 이벤트를 지정하고 컨토롤해야 하며, 또한 전달되는 데이터에 대한 처리도 필요하다.<br>드래그 앤 드롭 이벤트는 다음과 같다.</p>
+            <li><b>dragstart: </b>드래그를 시작할 때 발생 -> <small style="color: coral;">전달할 데이터에 대한 저장(setData() 메서드 필요)</small>></li>
+            <li><b>drag: </b>드래그 중에 계속 발생</li>
+            <li><b>dragend: </b>드래그를 종료했을 때 발생</li>
+            <li><b>dragenter: </b>드래그 요소가 다른 요소 범위 안에 들어올 때 발생</li>
+            <li><b>dragover: </b>드래그 요소가 다른 요소 위에 드래그하고 있을 때 발생 -> <small style="color: coral;">기본적으로 요소 위에 다른 요소가 드롭될 수 없기 때문에 드롭을 허용하려면 기본값을 취소(preventDefault() 메서드)해야 함</small></li>
+            <li><b>dragleave: </b>드래그 요소가 다른 요소 범위를 벗어났을 때 발생</li>
+            <li><b>drop: </b>드래그 요소를 드롭하였을 때 발생 -> <small style="color: coral;">전달하려는 데이터를 가져와서(getData() 메서드) 드롭 요소에 추가(appendChild() 메서드)하는 작업이 필요</small></li>
+            <p>드래그 이벤트에 따른 처리를 지정하려면 이벤트에 대응하는 처리 내용을 메서드로 작성한 후 해당 요소의 이벤트 속성의 값으로 메서드를 지정하면 된다.</p>
+            <p>드래그 속성을 지정하고 이벤트에서 처리할 메서드를 지정했으면, 이제는 메서드 안에서 드래그 앤 드롭으로 전달되는 데이터에 대한 처리가 필요하다. 전달되는 데이터를 처리하기 위해 dataTransfer 객체를 사용하며, 이 객체는 드래그 앤 드롭 이벤트가 발생하는 동안에만 유효하게 사용된다. <br> dataTransfer 객체의 메서드는 다음과 같다.</p>
+            <li><b>setData(type, data): </b>드래그 앤 드롭을 위한 새로운 요소를 저장 -> <small style="color: coral;">드래그를 시작할 때 전달할 데이터를 보관.  type: 단순할 문자열을 나타내는 'type', URL 문자열을 나타내는 'url' 등,  data: 드래드되는 요소의 id</small>></li>
+            <li><b>getData(type): </b>드롭할 때 setData()에서 저장한 요소와 데이터를 가져옴</li>
+            <li><b>clearData(type): </b>드래그 앤 드롭 도중에 특정 포맷의 데이터를 삭제</li>
+            <li><b>setDataImage(이미지변수, x, y): </b>드래그 도중에 표시할 사용자 이미지를 지정</li>
+            <p>드래그 앤 드롭에서 데이터 처리를 위해 기본적으로 setData()와 getData() 메서드가 사용되는데, setData()메서드를 사용하여 드래그를 시작할 때 전달하려는 데이터를 보관하고 getData() 메서드는 드롭할 때 저장된 데이터를 가져올 때 사용한다. <br>이때 두 메서드의 인수로 지정되는 type은 동일해야 한다.</p>
+            <p>마우스 포인터는 현재 어떤 동작이 진행되고 있는지, 예를 들어 드래그 요소의 복사인지 이동인지 등의 상황을 사용자가 쉽게 알 수 있도록 도움을 준다. 드래그하는 동안 마우스 포인터 모양을 변경할 수 있도록 dataTransfer 객체는 다음 속성을 제공한다.</p>
+            <li><b>effectAllowed: </b>드래그하는 동안에 사용할 수 있는 효과를 지정 -><small style="color: coral;">값: none, copy, copyLink, copyMove, link, linkMove, move, all, uninitialized. 드래그를 시작할 때 발생하는 dragstart 이벤트에서 사용</small> </li>
+            <li><b>dropEffect: </b>드래그가 끝날 때 어떤 효과를 사용할 지 결정<small style="color: coral;">값: none, copy, link, move.  드롭할 때 발생하는 dragenter 또는 dragover 이벤트에서 사용</small></li>
+            <p>마우스 포인터의 모양을 변경할 때 dropEffect와 effectAllowed 속성에 다른 값(예를 들어 copy와 move)을 지정함으로써 실제 동작을 제한하는 용도로 사용할 수 있다. </p>
+            <p>dataTransfer 객체의 setDragImage() 메서드를 사용하면, 드래그할 때 마우스 커서 위에 표시할 이미지를 변경할 수 있다. <br>setDragImage() 메서드의 인자로는, 마우스 커서 위에 표시할 변수와 커서가 위치할 x와 y좌표를 사용한다. </p>
+        </ul>
+    </body>
+</html>

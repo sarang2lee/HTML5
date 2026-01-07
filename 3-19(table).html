@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Table</title>
+        <style>
+            table, tr, td {border: 5px solid black;}
+            .table1 { table-layout: auto; width: 350px;
+                      border-collapse: separate;
+                      caption-side: top;
+                      border-spacing: 30px;
+                      empty-cells: hide; }
+            .table2 { table-layout: fixed; width: 350px;
+                      border-collapse: collapse;
+                      caption-side: bottom; }
+            td { background-color: cadetblue;}
+            tr { background-color: aquamarine;}
+            table { background-color: azure;
+                    margin-left: auto;
+                    margin-right: auto;}
+        </style>
+    </head>
+
+    <body>
+        <div style="background-color: azure; font-size: smaller;">
+            <ol>
+                <li>border: table, th, td요소에 대한 테두리 지정</li>
+                <li>table-layout : 셀 안의 내용의 크기 변화 여부를 지정</li>
+                <ul>
+                    <li>값: auto(기본값) | fixed</li>
+                     - auto: 열의 폭이 셀의 내용의 크기에 따라 결정되므로 테이블 크기가 자동으로 조절됨
+                     - fixed: 셀의 내용의 크기와 관계없이 테이블 또는 셀의 폭에 의해서만 결정됨.
+                </ul>
+                <li>border-collapse: 생략</li>
+                <ul>
+                    <li>값: separate(기본값) | collapse</li>
+                     - collapse: 두 테두리를 하나로 합쳐서 표시. 이때 border-spacing과 empty-cells 속성은 무시됨 
+                </ul>
+                <li>border-spacing: 인접한 셀 테두리 사이의 간격을 지정</li>
+                    - 하나의 값만 지정되면 수평거리와 수직거리는 동일
+                <li>caption-side: 테이블 캡션의 위치를 지정</li>
+                    - 값: top(기본값, 테이블 상단) | bottom(테이블 하단)
+                <li>empty-cells: 빈 셀의 테두리와 배경의 표시 여부를 지정</li>
+                    - 값: show(기본값) | hide
+            </ol>
+        </div>
+        <table class="table1">
+            <caption>캡션: auto separate top 5px 5px hide</caption>
+            <tr> <td>웹 프로그래밍</td><td>알고리즘</td> </tr>
+            <tr> <td>머신러닝</td><td></td></tr>
+        </table>  <br>
+        <table class="table2">
+            <caption>캡션: fixed collapse bottom</caption>
+            <tr> <td>이것이 자바다</td><td>HTML: 웹 표준의 정석</td></tr>
+            <tr> <td>선형대수</td><td></td></tr>
+        </table>
+    </body>
+</html>

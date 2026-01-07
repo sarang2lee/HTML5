@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            기존 HTML에 새로운 요소 추가
+        </title>
+        <style>
+            div {background: rgb(206, 236, 206);}
+        </style>
+    </head>
+    <body>
+        <input type="button" value="요소 추가" onclick="addElements()"><br><hr>
+        <div id="myDiv" style="font-size: smaller;">
+            <ol>
+            <li><p>우선 삽입하려는 요소의 DOM 객체를 생성하기 위해 document.createElement("요소명") 메서드를 사용한다.<br>p 요소처럼 요소가 텍스트 내용을 가지는 경우 객체의 속성을 사용하여 요소를 완성한다.</p>
+            <li><p>참고로 p 요소에 텍스트 내용을 지정하는 과정은 document.createTextNode() 메서드를 이용하여 텍스트 노드를 생성하고, appendChild() 메서드를 사용해서 텍스트 노드를 삽입하는 요소 객체의 자식 객체로 연결시키는 방법도 가능하다.</p>
+            <li><p>생성된 DOM 객체에 대해서 style 객체를 사용하면 CSS 스타일도 지정할 수 있다.</p>
+            <li><p>한편, img 요소처럼 삽입하려는 요소가 속성을 사용하는 경우에는 setAttribute("속성", "값") 메서드를 사용해서 속성과 속성값을 추가한다.</p>
+            <li><p>setAttribute() 메서드를 통해 속성을 지정하는 과정은 다른 방법으로 처리할 수도 있다. <br> createAttribute("속성") 메서드를 이용해서 속성 노드를 생성하고 value 속성에 속성값을 지정한다. 그런 다음에 setAttributeNode() 메서드를 사용해서 속성 노드를 삽입하는 요소 객체에 추가시키면 된다.</p>
+            <li><p>삽입하려는 요소에 대한 텍스트 내용과 속성 지정을 마치면, 마지막으로 삽입하려는 DOM 객체를 DOM 트리에 삽입하면 된다. <br>추가할 요소의 부모 요소<small>(여기서는 "id=myDiv" 속성을 가진 요소라고 가정)</small>를 찾아서 해당 부모 요소의 자식 요소로 연결시키면 된다.</p>
+            <li><p>이러한 과정을 정리한 것이 당 예제이다.</p>
+            </ol>
+
+        </div>
+         <script>
+            function addElements() {
+                // 새로운 p 요소를 추가(텍스트 노드를 갖는 경우)
+                let newP = document.createElement("p");
+                newP.innerHTML = "<b>동적으로 추가되는 p 요소입니다.</b>";
+                newP.style.color = "white";
+                newP.style.backgroundColor = "blue";
+
+                document.getElementById("myDiv").appendChild(newP);
+
+                // 새로운 img 요소를 추가(속성 노드를 갖는 경우)
+                let newImg = document.createElement("")
+                newImg.setAttribute("src", "image/1.png");
+                newImg.setAttribute("height", "100");
+                document.getElementById("myDiv").appendChild(newImg);
+            }
+        </script>
+    <hr>
+        <ul style="font-size: smaller;">
+    <li><p>요소의 내용을 가져오거나 변경하는 가장 간단한 방법은 앞선 예제들에서 사용했었던 innerHTML 속성을 사용하는 것이다. <br> 이를 통해서 HTML 요소 내용을 가져올 수도 있고, innerHTML에 원하는 값을 대입함으로써 요소의 내용을 수정할 수 있다.</p></li>
+    <li><p>한편, textContent 속성을 사용해서 요소의 내용을 조작할 수도 있다. <br>이 속성으로 내용을 읽어 오면 비록 실제 내용이 HTML 요소와 속성을 포함하고 있더라도 이를 제외한 텍스트 내용만 가져오게 된다. <br> 또한 요소의 내용을 지정하는 경우에는 해당 내용에 포함된 HTML 요소를 단순히 일반적인 텍스트로 취급한다. </p></li>
+    <li><p><b>이와 달리 innerHTML 속성은 HTML 형식으로 요소/속성의 내용을 다루기 때문에 HTML 요소를 포함해서 모든 내용을 가져오거나 HTML 요소와 속성을 적용해서 내용을 변경한다</b></p></li>
+    <li><p><b>DOM을 통해서 HTML 요소에 사용하는 속성의 값을 바꿀 수 있다. HTML의 img 요소에서 사용하는 src 속성을 그대로 사용해서 새로운 값으로 할당하면 된다.</b></p></li>
+        </ul>
+    </body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>2.4.2 id 속성을 이용한 하이퍼링크 활용</title>
+    </head>
+    <body>
+        <p>
+            동일한 페이지나 다른 페이지의 특정 위치로 이동하기 위해서 다음과 같이 a 요소의 id 속성을 사용한다. 
+
+        <ol>
+            <li>링크 부분</li>
+            <dl>
+                <dt> 같은 페이지 내에서 이동하는 경우</dt>
+                <dd> "&lt;a href="#이동할 특정 위치의 이름"&gt;내용"</a></dd>
+                <dt>다른 페이지의 특정 위치로 이동하는 경우</dt>
+                <dd> &lt;a href="페이지경로#이동할 특정 위치의 이름"&gt;내용</a></dd>
+                    
+            </dl>
+            <li>이동할 특정 위치</li>
+            <dd>&lt;a id="이동할 특정 위치의 이름"&gt;내용</a></dd>
+            <li>이동할 특정 위치의 이름은 작성자가 임의로 설정해서 사용하면 된다. 링크 부분을 클릭하면 href에서 지정된 이름과 일치하는 id 속성값이 있는 위치로 이동한다.</li>
+        </ol>
+
+        </p>
+<hr>
+        <div style="background-color: cadetblue;">
+            <h3> 목차 </h3>
+            <a href="#html">HTML이란 무엇인가?</a><br>
+            <a href="#css"> CSS란 무엇인가?</a><br>
+            <a href="#js">JavaScript란 무엇인가?</a><br>
+            <a href="html5소개.html#html5특징">HTML5 특징 (다른 페이지로 이동)</a><br><br>
+        </div>
+<hr>
+        <div style="background-color: chartreuse;">
+            <a id="html">HTML</a>
+            <p>HyperText Markup Language</p>
+            <p>HTML(HyperText Markup Language)은 웹페이지의 구조와 의미를 정의하는 마크업 언어로, 텍스트, 이미지, 링크, 표 등 웹 콘텐츠를 체계적으로 구성하며 웹 브라우우저가 내용을 이해하고 표시하도록 하는 웹의 가장 기본적인 언어입니다. '하이퍼텍스트'는 링크로 연결된 문서 기능을, '마크업'은 태그를 사용해 콘텐츠에 의미를 부여하는 것을 뜻하며, CSS(디자인)와 JavaScript(동작)와 함께 웹사이트를 만듭니다</p>
+            <br><br>
+            <a id="css">CSS</a>
+            <p>Cascading Style Sheet</p>
+            <p>CSS(Cascading Style Sheets)는 HTML로 만들어진 웹페이지의 디자인과 레이아웃을 꾸며주는 스타일 시트 언어로, 글꼴, 색상, 배치 등을 정의해 시각적으로 매력적인 웹사이트를 만드는 역할을 합니다. HTML이 웹페이지의 '뼈대'를 잡는다면, CSS는 여기에 '색'과 '디자인'을 입혀 사용자가 보는 화면을 구성하며, 내용(HTML)과 표현(CSS)을 분리하여 관리의 효율성을 높입니다. </p>
+            <br><br>
+            <a id="js"></a>
+            <p>JavaScript</p>
+            <p>자바스크립트(JavaScript)는 웹페이지를 동적이고 상호작용 가능하게 만드는 핵심 프로그래밍 언어로, HTML/CSS와 함께 웹 개발의 필수 기술이며, 브라우저뿐만 아니라 서버(Node.js), 모바일 앱 등 다양한 환경에서 실행되어 웹사이트에 생동감과 기능을 부여합니다. 이는 사용자의 클릭에 반응하고, 데이터를 처리하며, 화면 요소를 변경하는 등의 동작을 가능하게 합니다.  </p>
+            <br>
+            <a href="#top">맨 위로</a>
+
+
+        </div>
+<hr>
+        <p>
+            태그 dd가 dl 태그 내에서만 작동하는 것은 아니다. <br>
+            리스트 안에 리스트를 삽입할 수 있다.
+        </p>
+    </body>
+</html>

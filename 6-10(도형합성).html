@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            패턴 스타일 지정하기
+        </title>
+    </head>
+    <body>
+        <!-- (1) 캔버스 영역 지정 -->
+    <canvas id="myCanvas" width="450" height="400"
+        style="background-color: lightgreen;">
+    </canvas> 
+
+    <script>
+            // (2) 캔버스 객체와 컨텍스트 객체 생성
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+            // 캔버스 속성 설정
+            canvas.width=700; canvas.height=500;
+            canvas.style.backgroundColor="lightyellow";
+
+        ctx.fillStyle = 'pink';
+
+        ctx.shadowOffsetX = -20;
+        ctx.shadowOffsetY = 20;
+        ctx.shadowColor = 'blue';
+        ctx.shadowBlur = 0;
+        ctx.fillRect(50, 50, 100, 250);
+
+        ctx.shadowOffsetX = 10;
+        ctx.shadowOffsetY = 40;
+        ctx.shadowColor = 'blue';
+        ctx.shadowBlur = 15;
+        ctx.fillRect(250, 50, 100, 250);
+
+        ctx.shadowOffsetX = 40;
+        ctx.shadowOffsetY = 10;
+        ctx.shadowColor = 'blue';
+        ctx.shadowBlur = 30;
+        ctx.fillRect(450, 50, 100, 250);
+        
+    </script>
+    <p style="font-size: smaller;">맨 왼쪽 사각형의 경우처럼 shadowX 속성의 값과 shadowY 속성의 값이 음수로 지정되면 그림자의 위치가 대상이 되는 사각형의 수평 방향을 기준으로 왼쪽, 수직 방향을 기준으로 위쪽에 위치한다.</p>
+    </body>    
+</html>

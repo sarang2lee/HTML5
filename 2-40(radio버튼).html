@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>2-40(나열된 데이터 항목 중에서의 데이터 선택</title>
+    </head>
+    <body>
+        <div style="background-color: rgb(244, 211, 211);">
+            <form>
+                <ul>
+            <h4 style="background-color: rgb(249, 175, 123);">radio 버튼(단일 선택)</h4>
+                <li>성별: &nbsp;&nbsp;
+                    <input type="radio" name="gender" value="male" checked>남자
+                    <input type="radio" name="gender" value="female" checked>여자
+                    </li>
+                <li>학년: &nbsp;&nbsp;
+                <input type="radio" name="grade" value="1">1학년
+                <input type="radio" name="grade" value="2">2학년
+                <input type="radio" name="grade" value="3" checked>3학년
+                <input type="radio" name="grade" value="4">4학년 
+                </li>
+            <h4 style="background-color: rgb(249, 175, 123);">체크박스(eckbox)(다중 선택)</h4>
+                <li>
+                <small>원하는 교과목을 모두 고르세요.(다중선택기능)</small><br>
+                <input type="checkbox" name="subject" value="HTML" checked>웹 프로그래밍
+                <input type="checkbox" name="subject" value="CS_intro">컴퓨터과학개론
+                <input type="checkbox" name="subject" value="ML" >머신러닝
+                <input type="checkbox" name="subject" value="Algorithm" >알고리즘
+                </li>
+                </ul>
+            </form>
+            <ul>
+            <form enctype="multipart/form-data">
+            <h4 style="background-color: rgb(249, 175, 123);">로컬 컴퓨터에서의 파일 선택</h4>
+                <input type="file" accept="image/*" multiple> <br>
+            </ul>
+            </form>
+            <p>
+                파일 선택 버튼을 사용하는 경우에는 accept 속성을 통해 선택할 수 있는 파일의 유형을 지정할 수 있다. <br>한편, 파일을 서버로 올바르게 업로드하기 위해서는 form 요소의 속성으로 enctype="multipart/form-data"를 선택하는 것이 좋다. 파일 선택에서 하나의 파일이 아닌 동시에 여러 파일을 선택하려면 multiple 속성을 지정하고 Ctrl 또는 Shift 키를 사용해서 선택하는데, 이 경우에는 선택된 파일명이 아닌 선택된 파일의 개수가 버튼 옆에 표시된다.
+            </p>
+        </div>
+    </body>
+</html>
